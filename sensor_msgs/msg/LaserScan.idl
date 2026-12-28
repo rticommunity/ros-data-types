@@ -1,39 +1,76 @@
-/* 
- * Copyright 2012-2018 Open Source Robotics Foundation 
- * 
- * Licensed under the Apache License, Version 2.0 (the "License"); 
- * you may not use this file except in compliance with the License. 
- * You may obtain a copy of the License at 
- * 
- *     http://www.apache.org/licenses/LICENSE-2.0 
- * 
- * Unless required by applicable law or agreed to in writing, software 
- * distributed under the License is distributed on an "AS IS" BASIS, 
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. 
- * See the License for the specific language governing permissions and 
- * limitations under the License. 
- */ 
- 
-#ifndef __sensor_msgs__msg__LaserScan__idl 
-#define __sensor_msgs__msg__LaserScan__idl 
- 
-#include "std_msgs/msg/Header.idl" 
- 
-module sensor_msgs { module msg { 
- 
-struct LaserScan { 
-    std_msgs::msg::Header header; 
-    float angle_min; 
-    float angle_max; 
-    float angle_increment; 
-    float time_increment; 
-    float scan_time; 
-    float range_min; 
-    float range_max; 
-    sequence<float> ranges; 
-    sequence<float> intensities; 
-}; 
- 
-}; };  // module msg::sensor_msgs 
- 
-#endif  // __sensor_msgs__msg__LaserScan__idl 
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from sensor_msgs/msg/LaserScan.msg
+// generated code does not contain a copyright notice
+
+#include "std_msgs/msg/Header.idl"
+
+module sensor_msgs {
+  module msg {
+    @verbatim (language="comment", text=
+      "Single scan from a planar laser range-finder" "\n"
+      "" "\n"
+      "If you have another ranging device with different behavior (e.g. a sonar" "\n"
+      "array), please find or create a different message, since applications" "\n"
+      "will make fairly laser-specific assumptions about this data")
+    @final struct LaserScan {
+      @verbatim (language="comment", text=
+        "timestamp in the header is the acquisition time of" "\n"
+        "the first ray in the scan." "\n"
+        "" "\n"
+        "in frame frame_id, angles are measured around" "\n"
+        "the positive Z axis (counterclockwise, if Z is up)" "\n"
+        "with zero angle being forward along the x axis")
+      std_msgs::msg::Header header;
+
+      @verbatim (language="comment", text=
+        "start angle of the scan")
+      @unit (value="rad")
+      float angle_min;
+
+      @verbatim (language="comment", text=
+        "end angle of the scan")
+      @unit (value="rad")
+      float angle_max;
+
+      @verbatim (language="comment", text=
+        "angular distance between measurements")
+      @unit (value="rad")
+      float angle_increment;
+
+      @verbatim (language="comment", text=
+        "time between measurements - if your scanner" "\n"
+        "is moving, this will be used in interpolating position" "\n"
+        "of 3d points")
+      @unit (value="seconds")
+      float time_increment;
+
+      @verbatim (language="comment", text=
+        "time between scans")
+      @unit (value="seconds")
+      float scan_time;
+
+      @verbatim (language="comment", text=
+        "minimum range value")
+      @unit (value="m")
+      float range_min;
+
+      @verbatim (language="comment", text=
+        "maximum range value")
+      @unit (value="m")
+      float range_max;
+
+      @verbatim (language="comment", text=
+        "range data" "\n"
+        "(Note: values < range_min or > range_max should be discarded)")
+      @unit (value="m")
+      sequence<float> ranges;
+
+      @verbatim (language="comment", text=
+        "intensity data.  If your" "\n"
+        "device does not provide intensities, please leave" "\n"
+        "the array empty.")
+      @unit (value="device-specific units")
+      sequence<float> intensities;
+    };
+  };
+};

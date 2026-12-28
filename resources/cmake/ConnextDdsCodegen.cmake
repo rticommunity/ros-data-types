@@ -36,7 +36,6 @@ Generate a source files using RTI Codegen::
         [IGNORE_ALIGNMENT]
         [USE42_ALIGNMENT]
         [OPTIMIZE_ALIGNMENT]
-        [STL]
         [STANDALONE]
         [EXTRA_ARGS ...]
     )
@@ -88,9 +87,6 @@ Arguments:
 
 ``DISABLE_PREPROCESSOR`` (optional)
     Disable the use of a preprocessor in Codegen
-
-``STL`` (optional)
-    Use the STL types for C++.
 
 ``STANDALONE`` (optional)
     Generate typecode files independant to RTI Connext DDS libraries.
@@ -249,7 +245,7 @@ endmacro()
 # Helper function to determine the generated files based on the language
 # Supported languages are: C C++ Java C++/CLI C++03 C++11 C#
 function(_connextdds_codegen_get_generated_file_list)
-    set(options STL STANDALONE)
+    set(options STANDALONE)
     set(single_value_args VAR LANG IDL_BASENAME OUTPUT_DIR)
     set(multi_value_args TYPE_NAMES)
     cmake_parse_arguments(_CODEGEN
@@ -298,27 +294,16 @@ function(_connextdds_codegen_get_generated_file_list)
             PARENT_SCOPE)
     elseif("${_CODEGEN_LANG}" STREQUAL "C++03"
             OR "${_CODEGEN_LANG}" STREQUAL "C++11")
-        if(_CODEGEN_STL)
-            set(${_CODEGEN_VAR}_SOURCES
-                "${path_base}.cxx"
-                "${path_base}Plugin.cxx"
-                PARENT_SCOPE)
-            set(${_CODEGEN_VAR}_HEADERS
-                "${path_base}.hpp"
-                "${path_base}Plugin.hpp"
-                PARENT_SCOPE)
-        else()
-            set(${_CODEGEN_VAR}_SOURCES
-                "${path_base}.cxx"
-                "${path_base}Impl.cxx"
-                "${path_base}ImplPlugin.cxx"
-                PARENT_SCOPE)
-            set(${_CODEGEN_VAR}_HEADERS
-                "${path_base}.hpp"
-                "${path_base}Impl.h"
-                "${path_base}ImplPlugin.h"
-                PARENT_SCOPE)
-        endif()
+
+        set(${_CODEGEN_VAR}_SOURCES
+            "${path_base}.cxx"
+            "${path_base}Plugin.cxx"
+            PARENT_SCOPE)
+        set(${_CODEGEN_VAR}_HEADERS
+            "${path_base}.hpp"
+            "${path_base}Plugin.hpp"
+            PARENT_SCOPE)
+
     elseif("${_CODEGEN_LANG}" STREQUAL "Java")
         # Java File names depends on struct names to generate files, not on
         # idl file name. IDL usually contains more than one structure so we
@@ -359,11 +344,11 @@ endfunction()
 function(connextdds_rtiddsgen_run)
     set(options
         NOT_REPLACE UNBOUNDED IGNORE_ALIGNMENT USE42_ALIGNMENT
-        OPTIMIZE_ALIGNMENT NO_TYPECODE DISABLE_PREPROCESSOR STL STANDALONE
+        OPTIMIZE_ALIGNMENT NO_TYPECODE DISABLE_PREPROCESSOR STANDALONE
         NAMESPACE
     )
     set(single_value_args LANG OUTPUT_DIRECTORY IDL_FILE VAR PACKAGE)
-    set(multi_value_args TYPE_NAMES INCLUDE_DIRS DEFINES EXTRA_ARGS)
+    set(multi_value_args TYPE_NAMES INCLUDE_DIRS DEFINES EXTRA_ARGS DEPENDS)
     cmake_parse_arguments(_CODEGEN
         "${options}"
         "${single_value_args}"
@@ -382,9 +367,6 @@ function(connextdds_rtiddsgen_run)
     get_filename_component(idl_basename "${_CODEGEN_IDL_FILE}" NAME_WE)
 
     set(list_extra_args)
-    if(_CODEGEN_STL)
-        list(APPEND list_extra_args STL)
-    endif()
     if(_CODEGEN_STANDALONE)
         list(APPEND list_extra_args STANDALONE)
     endif()
@@ -412,10 +394,6 @@ function(connextdds_rtiddsgen_run)
     set(extra_flags "${_CODEGEN_EXTRA_ARGS}")
     if(_CODEGEN_IGNORE_ALIGNMENT)
         list(APPEND extra_flags "-ignoreAlignment")
-    endif()
-
-    if(_CODEGEN_STL)
-        list(APPEND extra_flags "-stl")
     endif()
 
     if(_CODEGEN_USE42_ALIGNMENT)
@@ -469,6 +447,7 @@ function(connextdds_rtiddsgen_run)
                 ${_CODEGEN_IDL_FILE}
         DEPENDS
             "${_CODEGEN_IDL_FILE}"
+            ${_CODEGEN_DEPENDS}
             ${CODEGEN_DEPENDS}
     )
 

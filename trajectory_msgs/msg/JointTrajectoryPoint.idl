@@ -1,34 +1,43 @@
-/* 
- * Copyright 2012-2018 Open Source Robotics Foundation 
- * 
- * Licensed under the Apache License, Version 2.0 (the "License"); 
- * you may not use this file except in compliance with the License. 
- * You may obtain a copy of the License at 
- * 
- *     http://www.apache.org/licenses/LICENSE-2.0 
- * 
- * Unless required by applicable law or agreed to in writing, software 
- * distributed under the License is distributed on an "AS IS" BASIS, 
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. 
- * See the License for the specific language governing permissions and 
- * limitations under the License. 
- */ 
- 
-#ifndef __trajectory_msgs__msg__JointTrajectoryPoint__idl 
-#define __trajectory_msgs__msg__JointTrajectoryPoint__idl 
- 
-#include "std_msgs/msg/Duration.idl" 
- 
-module trajectory_msgs { module msg { 
- 
-struct JointTrajectoryPoint { 
-    sequence<double> positions; 
-    sequence<double> velocities; 
-    sequence<double> accelerations; 
-    sequence<double> effort; 
-    std_msgs::msg::Duration time_from_start; 
-}; 
- 
-}; };  // module msg::trajectory_msgs 
- 
-#endif  // __trajectory_msgs__msg__JointTrajectoryPoint__idl 
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from trajectory_msgs/msg/JointTrajectoryPoint.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Duration.idl"
+
+module trajectory_msgs {
+  module msg {
+    @verbatim (language="comment", text=
+      "Each trajectory point specifies either positions[, velocities[, accelerations]]" "\n"
+      "or positions[, effort] for the trajectory to be executed." "\n"
+      "All specified values are in the same order as the joint names in JointTrajectory.msg.")
+    @final struct JointTrajectoryPoint {
+      @verbatim (language="comment", text=
+        "Single DOF joint positions for each joint relative to their \"0\" position." "\n"
+        "The units depend on the specific joint type: radians for revolute or" "\n"
+        "continuous joints, and meters for prismatic joints.")
+      sequence<double> positions;
+
+      @verbatim (language="comment", text=
+        "The rate of change in position of each joint. Units are joint type dependent." "\n"
+        "Radians/second for revolute or continuous joints, and meters/second for" "\n"
+        "prismatic joints.")
+      sequence<double> velocities;
+
+      @verbatim (language="comment", text=
+        "Rate of change in velocity of each joint. Units are joint type dependent." "\n"
+        "Radians/second^2 for revolute or continuous joints, and meters/second^2 for" "\n"
+        "prismatic joints.")
+      sequence<double> accelerations;
+
+      @verbatim (language="comment", text=
+        "The torque or the force to be applied at each joint. For revolute/continuous" "\n"
+        "joints effort denotes a torque in newton-meters. For prismatic joints, effort" "\n"
+        "denotes a force in newtons.")
+      sequence<double> effort;
+
+      @verbatim (language="comment", text=
+        "Desired time from the trajectory start to arrive at this trajectory point.")
+      builtin_interfaces::msg::Duration time_from_start;
+    };
+  };
+};

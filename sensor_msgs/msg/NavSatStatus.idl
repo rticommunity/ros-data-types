@@ -1,38 +1,49 @@
-/* 
- * Copyright 2012-2018 Open Source Robotics Foundation 
- * 
- * Licensed under the Apache License, Version 2.0 (the "License"); 
- * you may not use this file except in compliance with the License. 
- * You may obtain a copy of the License at 
- * 
- *     http://www.apache.org/licenses/LICENSE-2.0 
- * 
- * Unless required by applicable law or agreed to in writing, software 
- * distributed under the License is distributed on an "AS IS" BASIS, 
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. 
- * See the License for the specific language governing permissions and 
- * limitations under the License. 
- */ 
- 
-#ifndef __sensor_msgs__msg__NavSatStatus__idl 
-#define __sensor_msgs__msg__NavSatStatus__idl 
- 
-module sensor_msgs { module msg { 
- 
-const octet NavSatStatus__STATUS_NO_FIX = 255; 
-const octet NavSatStatus__STATUS_FIX = 0; 
-const octet NavSatStatus__STATUS_SBAS_FIX = 1; 
-const octet NavSatStatus__STATUS_GBAS_FIX = 2; 
-const unsigned short NavSatStatus__SERVICE_GPS = 1; 
-const unsigned short NavSatStatus__SERVICE_GLONASS = 2; 
-const unsigned short NavSatStatus__SERVICE_COMPASS = 4; 
-const unsigned short NavSatStatus__SERVICE_GALILEO = 8; 
- 
-struct NavSatStatus { 
-    octet status; 
-    unsigned short service; 
-}; 
- 
-}; };  // module msg::sensor_msgs 
- 
-#endif  // __sensor_msgs__msg__NavSatStatus__idl 
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from sensor_msgs/msg/NavSatStatus.msg
+// generated code does not contain a copyright notice
+
+
+module sensor_msgs {
+  module msg {
+    module NavSatStatus_Constants {
+      @verbatim (language="comment", text=
+        "status is not yet set")
+      const int8 STATUS_UNKNOWN = -2;
+      @verbatim (language="comment", text=
+        "unable to fix position")
+      const int8 STATUS_NO_FIX = -1;
+      @verbatim (language="comment", text=
+        "unaugmented fix")
+      const int8 STATUS_FIX = 0;
+      @verbatim (language="comment", text=
+        "with satellite-based augmentation")
+      const int8 STATUS_SBAS_FIX = 1;
+      @verbatim (language="comment", text=
+        "with ground-based augmentation")
+      const int8 STATUS_GBAS_FIX = 2;
+      @verbatim (language="comment", text=
+        "Bits defining which Global Navigation Satellite System signals were" "\n"        "used by the receiver." "\n"        "Remember service is a bitfield, so checking (service & SERVICE_UNKNOWN) will not work. Use == instead.")
+      const uint16 SERVICE_UNKNOWN = 0;
+      const uint16 SERVICE_GPS = 1;
+      const uint16 SERVICE_GLONASS = 2;
+      @verbatim (language="comment", text=
+        "includes BeiDou.")
+      const uint16 SERVICE_COMPASS = 4;
+      const uint16 SERVICE_GALILEO = 8;
+    };
+    @verbatim (language="comment", text=
+      "Navigation Satellite fix status for any Global Navigation Satellite System." "\n"
+      "" "\n"
+      "Whether to output an augmented fix is determined by both the fix" "\n"
+      "type and the last time differential corrections were received.  A" "\n"
+      "fix is valid when status >= STATUS_FIX.")
+    @final struct NavSatStatus {
+      @verbatim (language="comment", text=
+        "STATUS_UNKNOWN")
+      @default (value=-2)
+      int8 status;
+
+      uint16 service;
+    };
+  };
+};

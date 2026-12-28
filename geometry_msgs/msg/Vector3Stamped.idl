@@ -1,32 +1,21 @@
-/* 
- * Copyright 2012-2018 Open Source Robotics Foundation 
- * 
- * Licensed under the Apache License, Version 2.0 (the "License"); 
- * you may not use this file except in compliance with the License. 
- * You may obtain a copy of the License at 
- * 
- *     http://www.apache.org/licenses/LICENSE-2.0 
- * 
- * Unless required by applicable law or agreed to in writing, software 
- * distributed under the License is distributed on an "AS IS" BASIS, 
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. 
- * See the License for the specific language governing permissions and 
- * limitations under the License. 
- */ 
- 
-#ifndef __geometry_msgs__msg__Vector3Stamped__idl 
-#define __geometry_msgs__msg__Vector3Stamped__idl 
- 
-#include "Vector3.idl" 
-#include "std_msgs/msg/Header.idl" 
- 
-module geometry_msgs { module msg { 
- 
-struct Vector3Stamped { 
-    std_msgs::msg::Header header; 
-    geometry_msgs::msg::Vector3 vector; 
-}; 
- 
-}; };  // module msg::geometry_msgs 
- 
-#endif  // __geometry_msgs__msg__Vector3Stamped__idl 
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from geometry_msgs/msg/Vector3Stamped.msg
+// generated code does not contain a copyright notice
+
+#include "geometry_msgs/msg/Vector3.idl"
+#include "std_msgs/msg/Header.idl"
+
+module geometry_msgs {
+  module msg {
+    @verbatim (language="comment", text=
+      "This represents a Vector3 with reference coordinate frame and timestamp")
+    @final struct Vector3Stamped {
+      @verbatim (language="comment", text=
+        "Note that this follows vector semantics with it always anchored at the origin," "\n"
+        "so the rotational elements of a transform are the only parts applied when transforming.")
+      std_msgs::msg::Header header;
+
+      geometry_msgs::msg::Vector3 vector;
+    };
+  };
+};

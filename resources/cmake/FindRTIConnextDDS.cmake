@@ -699,16 +699,36 @@ endif()
 # This script verifies the version of each of the following fields in
 # ${CONNEXTDDS_DIR}/rti_versions.xml, as they are the basic components of the
 # RTI Connext DDS core libraries, which are always part of an installation.
-list(APPEND rti_versions_field_names_host
-    "header_files"
-    "host_files"
-    "core_release_docs"
-    "core_api_docs"
-    "core_jars"
-    "target_libraries")
+file(READ "${CONNEXTDDS_DIR}/rti_versions.xml" xml_file)
 
-list(APPEND rti_versions_field_names_target
-    "target_libraries")
+# Connext 7.7 uses separate manifest entries for each API and library flavor.
+if(xml_file MATCHES "<api-core-header>")
+    set(connextdds_header_field "api-core-header")
+    list(APPEND rti_versions_field_names_host
+        "${connextdds_header_field}"
+        "api-connext-c-header"
+        "api-connext-cpp-header"
+        "api-connext-cpp2-header"
+        "utils-codegen-scripts-release-dynamic")
+
+    list(APPEND rti_versions_field_names_target
+        "api-core-lib-release-dynamic"
+        "api-connext-c-lib-release-dynamic"
+        "api-connext-cpp-lib-release-dynamic"
+        "api-connext-cpp2-lib-release-dynamic")
+else()
+    set(connextdds_header_field "header_files")
+    list(APPEND rti_versions_field_names_host
+        "${connextdds_header_field}"
+        "host_files"
+        "core_release_docs"
+        "core_api_docs"
+        "core_jars"
+        "target_libraries")
+
+    list(APPEND rti_versions_field_names_target
+        "target_libraries")
+endif()
 
 # Define CONNEXTDDS_INCLUDE_DIRS
 find_path(CONNEXTDDS_INCLUDE_DIRS
@@ -914,15 +934,13 @@ endif()
 # Version Variables                                                 #
 #####################################################################
 # Verify that all the components specified have the same version
-file(READ "${CONNEXTDDS_DIR}/rti_versions.xml" xml_file)
-
 if(CONNEXTDDS_DISABLE_VERSION_CHECK)
     # If the version check is disabled, the method to check the component field
     # version is called one time. That method will return the version described
     # in the rti_versions.xml for a given component. When the check is
     # disabled, the returned version is the core libraries version.
     connextdds_check_component_field_version(
-        "header_files"
+        "${connextdds_header_field}"
         ${xml_file}
         connextdds_host_arch)
 else()

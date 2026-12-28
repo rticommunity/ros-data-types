@@ -14,6 +14,56 @@
 
 include(ConnextDdsCodegen)
 
+function(connextdds_add_ros_package)
+    get_filename_component(package_name "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
+    set(target "${package_name}_types")
+    file(GLOB idl_files CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/msg/*.idl"
+        "${CMAKE_CURRENT_SOURCE_DIR}/srv/*.idl"
+        "${CMAKE_CURRENT_SOURCE_DIR}/action/*.idl"
+    )
+    set(unbounded_idl_files)
+    if(CMAKE_CURRENT_SOURCE_DIR STREQUAL "${top_level_source_dir}/sensor_msgs")
+        list(APPEND unbounded_idl_files
+            "${CMAKE_CURRENT_SOURCE_DIR}/msg/Image.idl"
+            "${CMAKE_CURRENT_SOURCE_DIR}/msg/LaserScan.idl"
+        )
+        list(REMOVE_ITEM idl_files ${unbounded_idl_files})
+    endif()
+
+    connextdds_generate_ros_dds_types(
+        LANG ${LANG}
+        OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+        IDL_FILES ${idl_files}
+        INCLUDE_DIRS ${top_level_source_dir}
+        DEPENDS ${all_idl_files}
+    )
+    if(unbounded_idl_files)
+        connextdds_generate_ros_dds_types(
+            LANG ${LANG}
+            OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+            IDL_FILES ${unbounded_idl_files}
+            INCLUDE_DIRS ${top_level_source_dir}
+            DEPENDS ${all_idl_files}
+            UNBOUNDED
+        )
+    endif()
+
+    add_custom_target(${target}_codegen DEPENDS ${generated_file_list})
+    add_dependencies(ros_types_codegen ${target}_codegen)
+    add_library(${target} OBJECT ${generated_file_list})
+    add_dependencies(${target} ros_types_codegen)
+    set_property(TARGET ${target} PROPERTY POSITION_INDEPENDENT_CODE ON)
+    target_include_directories(${target} PRIVATE
+        ${CONNEXTDDS_INCLUDE_DIRS}
+        ${top_level_binary_dir}
+    )
+    target_compile_definitions(${target} PRIVATE ${CONNEXTDDS_COMPILE_DEFINITIONS})
+    set_property(GLOBAL APPEND PROPERTY ROS_DATA_TYPES_OBJECTS
+        "$<TARGET_OBJECTS:${target}>"
+    )
+endfunction()
+
 #[[
 
 ConnextDdsRosDdsType
@@ -83,7 +133,7 @@ the following replacement:
 macro(connextdds_generate_ros_dds_types)
     set(options UNBOUNDED)
     set(single_value_args LANG OUTPUT_DIRECTORY)
-    set(multi_value_args IDL_FILES INCLUDE_DIRS)
+    set(multi_value_args IDL_FILES INCLUDE_DIRS DEPENDS)
 
     cmake_parse_arguments(_ROS_TYPES
         "${options}"
@@ -119,9 +169,9 @@ macro(connextdds_generate_ros_dds_types)
             OUTPUT_DIRECTORY "${_ROS_TYPES_OUTPUT_DIRECTORY}/${idl_dir_name}"
             IDL_FILE ${file}
             INCLUDE_DIRS ${_ROS_TYPES_INCLUDE_DIRS}
+            DEPENDS ${_ROS_TYPES_DEPENDS}
             ${unbounded}
             ${namespace}
-            STL
             VAR generated_file
         )
 

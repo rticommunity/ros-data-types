@@ -1,101 +1,68 @@
 # ROS Data Types
 
-This repository contains a rich set of ROS data types in
-[OMG IDL](https://www.omg.org/spec/IDL) format. These types enable you to
-create native DDS applications capable of interoperating with ROS 2
-applications using the equivalent
-[common interfaces](https://github.com/ros2/common_interfaces).
+This repository contains ROS data types in [OMG IDL](https://www.omg.org/spec/IDL)
+format. They can be used to build native DDS applications that interoperate
+with ROS 2 applications using equivalent interfaces from:
+- [common_interfaces](https://github.com/ros2/common_interfaces)
+- [rcl_interfaces](https://github.com/ros2/rcl_interfaces.git)
+- [unique_identifier_msgs](https://github.com/ros2/unique_identifier_msgs.git)
 
-ROS data types are organized in different modules, including both
-general-purpose types (e.g., `std_msgs`) and domain-specific types (e.g.,
-`trajectory_msgs`).
+USEFUL FOR CUSTOMERS THAT DONT INSTALL ROS2
 
-```bash
-ros-data-types/
-├── diagnostic_msgs
-├── gazebo_msgs
-├── geometry_msgs
-├── lifecycle_msgs
-├── nav_msgs
-├── pendulum_msgs
-├── sensor_msgs
-├── shape_msgs
-├── std_msgs
-├── stereo_msgs
-├── test_msgs
-├── tf2_msgs
-├── trajectory_msgs
-└── visualization_msgs
-```
 
-For more information on the original ROS 2 common interfaces, please refer to
-this [repository](https://github.com/ros2/common_interfaces).
+## Branching Strategy
+
+Choose the branch (`rolling`, `lyrical`, or `jazzy`) or release tag that
+matches the ROS 2 distribution your DDS application needs to interoperate with.
+This includes the data types sources mentioned above.
+
+Following the [ROS 2 branching guidance](https://docs.ros.org/en/rolling/The-ROS2-Project/Contributing/Developer-Guide.html#branches),
+shared changes target `rolling` first and are backported where compatible.
+Distribution-specific changes can target the corresponding branch directly.
 
 ## Building ROS Type Library
 
-The ROS Types repository repository provides a set of CMake files to generate
-a library containing all the `TypeSupport` and `TypePlugin` classes
-that are required to build DDS applications capable of sending ROS messages.
+The CMake project generates a `RosDataTypes` library containing the
+`TypeSupport` and `TypePlugin` classes for the included ROS types.
+It requires an RTI Connext DDS installation.
 
-### Configuring CMake Project
+### Configure and Build
 
-To generate the library, first run `cmake` from a subfolder. This process will
-create all the build constructs (e.g., Makefiles or Visual Studio solutions)
-that are required to build the library.
+Configure the project from a build directory, then build it:
 
 ```bash
 cd ros-data-types
-mkdir build; cd build
+mkdir build
+cd build
 cmake ..
+cmake --build .
 ```
 
-By default, the project will generate a type library for C++11. If you want to
-generate a type library for a different language, use the the parameter `LANG`
-as part of your `cmake` invocation:
+The default language is C++11. To select C or traditional C++, set `LANG`
+when configuring, for example:
 
 ```bash
-cmake -DLANG=<C|C++|C++11> ..
+cmake -DLANG=C++ ..
 ```
 
-### Building Type Library
+### Install
 
-Next, run the created build constructs. On Unix, that implies using GNU `make`:
-
-```bash
-make
-```
-
-(On Windows, you will need to build the generated Visual Studio solution
-instead.)
-
-### Installing Type Library
-
-If you want to copy the resulting library and header files to a different
-location, run `cmake` and specify the destination directory:
+To install the library and generated headers, configure an installation
+prefix and run the install target:
 
 ```bash
 cmake -DCMAKE_INSTALL_PREFIX=/path/to/installation/directory ..
-```
-
-After that, you can run `make install` to install the library in that location:
-
-```bash
-make install
+cmake --build . --target install
 ```
 
 ## Using ROS Data Types in Your Application
 
-In this section we explain how to use the ROS data types in defined in this
-repository in the declaration of custom types.
+You can use the ROS types in your own IDL definitions and link your
+application against the generated library.
 
 ### Defining a Custom Type
 
-In this example we show how to define a custom type named `MyCustomType` that
-combines native DDS types with types included in the ROS data type library.
-
-#### Custom Type Definition
-
-The IDL definition of `MyCustomType` is the following:
+For example, `MyCustomType.idl` includes `JointTrajectory`:
 
 ```cpp
 // MyCustomType.idl
@@ -107,62 +74,104 @@ struct MyCustomType {
 };
 ```
 
-Note that to use `trajectory_msgs::msg::JointTrajectory` in the definition of
-our type, we must first include `trajectory_msgs/msg/JointTrajectory.idl`, which 
-is the IDL file where the original type was defined.
+### Generate Code for a Custom Type
 
-#### Generating TypePlugin and TypeSupport Classes
-
-To run the example, you must generate `TypePlugin` and `TypeSupport`
-classes for the custom type. To do so, you can either use `rtiddsgen` directly
-or -- if you are using CMake -- call the CMake macro 
-`connextdds_generate_ros_dds_types` defined in
-resources/cmake/ConnextDdsRosDdsTypes.cmake`.
-
-##### Generating Code Using rtiddsgen
-
-To generate the support files using `rtiddsgen` run:
+Run `rtiddsgen`, using the repository root as the IDL include directory:
 
 ```bash
-rtiddsgen -language <C|C++|C++11> \
+rtiddsgen -language C++11 \
     MyCustomType.idl \
-    -I/path/to/directory/ros/types/directory
-    ...
+    -I/path/to/ros-data-types
 ```
 
-Note that you will need to provide the path to the directory where you
-installed the library; that is, the path to the parent directory of
-`trajectory_msgs/msg/JointTrajectory.idl`.
+Choose the language matching your application and library. The IDL include
+path is the directory containing `trajectory_msgs/msg/JointTrajectory.idl`;
+the build directory contains the generated headers, not the source IDLs.
 
-##### Generating Code Using CMake Macro
+### Build Your Application
 
-To use the macro `connextdds_generate_ros_dds_types`, you will need to include
-`ConnextDdsRosDdsTypes.cmake` from your CMake file:
+Compile the generated custom-type code into your application and link it
+against `RosDataTypes` and the required RTI Connext DDS libraries. 
+
+In addition, a Makefile can add the build directory to its header search path and link the static library:
+
+```make
+INCLUDES += -I/path/to/ros-data-types/build
+LIBS += /path/to/ros-data-types/build/libRosDataTypes.a
+```
+
+Alternatively, use the installed library and headers from your installation
+prefix.
+
+### Generate Code Using CMake
+
+You can also use `connextdds_generate_ros_dds_types` from
+[`ConnextDdsRosDdsTypes.cmake`](resources/cmake/ConnextDdsRosDdsTypes.cmake).
+Add the repository's `resources/cmake` directory to `CMAKE_MODULE_PATH`,
+then include the module and call the macro:
 
 ```cmake
 include(ConnextDdsRosDdsTypes)
-
-# ...
-
 connextdds_generate_ros_dds_types(
-    LANG <C|C++|C++11>
-    OUTPUT_DIRECTORY <output directory>
-    IDL_FILES <list of files>
-    INCLUDE_DIRS </path/to/directory/ros/types/directory>
+    LANG C++11
+    OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+    IDL_FILES "${CMAKE_CURRENT_SOURCE_DIR}/MyCustomType.idl"
+    INCLUDE_DIRS "/path/to/ros-data-types"
 )
-
-# ...
 ```
 
-Note that you will need to provide the path to the directory where you
-installed the library; that is, the path to the parent directory of
-`trajectory_msgs/msg/JointTrajectory.idl`.
+The macro populates `generated_file_list` with the generated source and header
+paths; add these files to your application target.
 
-#### Build Example Application
+## Regenerating ROS Interfaces
 
-Once you have generated the `TypePlugin` and `TypeSupport` classes, you will
-need to compile and link them into into your application. If you are using
-CMake, simply add the generated header and source files to your library or
-executable using `add_library()` or `add_executable()`. In addition, you will
-need to link the application against the rosddstype library, which contains the
-type plugin and support classes for the original ROS data types.
+To regenerate interfaces for another ROS version or add other ROS 2 types,
+place the ROS interface repositories under a new folder and run the script.
+Source the ROS environment first. 
+Requirement:
+- ROS2 desired target version
+- `xmllint`
+
+
+
+```bash
+mkdir third_party
+git clone <url> third_party/<repo_name>
+bash scripts/generate_idl_from_common_interfaces.sh third_party
+```
+
+The script converts `.msg`, `.srv`, and `.action` files, overwrites matching
+IDL files, and copies the common CMake template into each output package.
+Edit `ignored_packages` in the script to change which packages are skipped.
+The script *does not* remove old output files. Remove obsolete generated files
+separately if needed.
+
+### Final types
+
+Add `@final` to the project IDL type declarations with:
+
+```bash
+bash scripts/make_idl_types_final.sh
+```
+
+Run it again after regenerating interfaces, then rebuild the library. It skips
+`third_party` and stops on existing extensibility annotations it cannot handle.
+Check compatibility with the ROS endpoints before relying on interoperability.
+
+### Duplicate typedefs
+
+[`helper/msg/Helper.idl`](helper/msg/Helper.idl) contains a shared typedef used
+to address duplicate definitions in the geometry messages. Regeneration
+overwrites the affected generated IDLs, so their references to the helper must
+be restored manually. Other duplicate typedefs may also require attention.
+
+After regenerating types, include the helper IDL in files that declare
+duplicate types such as `double__36`, and comment out the local declaration:
+
+```idl
+#include "helper/msg/Helper.idl"
+   ...
+    // typedef double double__36[36];
+```
+
+Once done you can compile the library as specified above.
