@@ -65,7 +65,7 @@ target_include_directories(RosDataTypes PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/>
 )
 
-target_compile_definitions(RosDataTypes PRIVATE 
+target_compile_definitions(RosDataTypes PUBLIC
     ${CONNEXTDDS_COMPILE_DEFINITIONS}
 )
 
@@ -85,26 +85,26 @@ write_basic_package_version_file(
 configure_package_config_file(
     "resources/cmake/Config.cmake.in"
     "${project_config}"
-    INSTALL_DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/cmake/${PROJECT_NAME}"
+    INSTALL_DESTINATION "lib/cmake/${PROJECT_NAME}"
 )
 
 # Install target
 install(TARGETS RosDataTypes
     EXPORT "${TARGETS_EXPORT_NAME}"
-    LIBRARY DESTINATION "${CMAKE_INSTALL_PREFIX}/lib"
-    ARCHIVE DESTINATION "${CMAKE_INSTALL_PREFIX}/lib"
-    RUNTIME DESTINATION "${CMAKE_INSTALL_PREFIX}/bin"
-    INCLUDES DESTINATION "${CMAKE_INSTALL_PREFIX}/include"
+    LIBRARY DESTINATION lib
+    ARCHIVE DESTINATION lib
+    RUNTIME DESTINATION bin
+    INCLUDES DESTINATION include
 )
 
 # Install config files
 install(
     FILES "${project_config}" "${version_config}"
-    DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/cmake/${PROJECT_NAME}"
+    DESTINATION "lib/cmake/${PROJECT_NAME}"
 )
 
 install(
     EXPORT "${TARGETS_EXPORT_NAME}"
     NAMESPACE "${PROJECT_NAME}::"
-    DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/cmake/${PROJECT_NAME}"
+    DESTINATION "lib/cmake/${PROJECT_NAME}"
 )
