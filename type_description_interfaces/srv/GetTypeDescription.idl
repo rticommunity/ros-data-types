@@ -10,7 +10,7 @@ module type_description_interfaces {
   module srv {
     @verbatim (language="comment", text=
       "ROS interface type name, in PACKAGE/NAMESPACE/TYPENAME format.")
-    @final struct GetTypeDescription_Request {
+    struct GetTypeDescription_Request {
       string type_name;
 
       @verbatim (language="comment", text=
@@ -25,7 +25,7 @@ module type_description_interfaces {
     @verbatim (language="comment", text=
       "True if the type description information is available and populated in the response." "\n"
       "If false, all other fields except `failure_reason` are considered undefined.")
-    @final struct GetTypeDescription_Response {
+    struct GetTypeDescription_Response {
       boolean successful;
 
       @verbatim (language="comment", text=

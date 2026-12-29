@@ -9,7 +9,7 @@ module nav_msgs {
   module msg {
     @verbatim (language="comment", text=
       "An array of navigation goals")
-    @final struct Goals {
+    struct Goals {
       @verbatim (language="comment", text=
         "This header will store the time at which the poses were computed (not to be confused with the stamps of the poses themselves)" "\n"
         "In the case that individual poses do not have their frame_id set or their timetamp set they will use the default value here.")

@@ -12,7 +12,7 @@ module sensor_msgs {
       "If you have another ranging device with different behavior (e.g. a sonar" "\n"
       "array), please find or create a different message, since applications" "\n"
       "will make fairly laser-specific assumptions about this data")
-    @final struct LaserScan {
+    struct LaserScan {
       @verbatim (language="comment", text=
         "timestamp in the header is the acquisition time of" "\n"
         "the first ray in the scan." "\n"

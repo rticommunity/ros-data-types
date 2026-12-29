@@ -9,12 +9,12 @@ module rcl_interfaces {
   module srv {
     @verbatim (language="comment", text=
       "A list of parameters to set.")
-    @final struct SetParameters_Request {
+    struct SetParameters_Request {
       sequence<rcl_interfaces::msg::Parameter> parameters;
     };
     @verbatim (language="comment", text=
       "Indicates whether setting each parameter succeeded or not and why.")
-    @final struct SetParameters_Response {
+    struct SetParameters_Response {
       sequence<rcl_interfaces::msg::SetParametersResult> results;
     };
   };

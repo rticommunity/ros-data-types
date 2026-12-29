@@ -7,7 +7,7 @@
 
 module visualization_msgs {
   module msg {
-    @final struct InteractiveMarkerPose {
+    struct InteractiveMarkerPose {
       @verbatim (language="comment", text=
         "Time/frame info.")
       std_msgs::msg::Header header;

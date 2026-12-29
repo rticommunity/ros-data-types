@@ -18,7 +18,7 @@ module visualization_msgs {
       const int32 ADD = 0;
       const int32 REMOVE = 1;
     };
-    @final struct ImageMarker {
+    struct ImageMarker {
       std_msgs::msg::Header header;
 
       @verbatim (language="comment", text=

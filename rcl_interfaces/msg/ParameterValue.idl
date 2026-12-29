@@ -10,7 +10,7 @@ module rcl_interfaces {
       "ParameterType.PARAMETER_NOT_SET indicates that the parameter was not set" "\n"
       "(if gotten) or is uninitialized." "\n"
       "Values are enumerated in `ParameterType.msg`.")
-    @final struct ParameterValue {
+    struct ParameterValue {
       @verbatim (language="comment", text=
         "The type of this parameter, which corresponds to the appropriate field below.")
       uint8 type;

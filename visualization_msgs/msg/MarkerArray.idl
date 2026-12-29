@@ -6,7 +6,7 @@
 
 module visualization_msgs {
   module msg {
-    @final struct MarkerArray {
+    struct MarkerArray {
       sequence<visualization_msgs::msg::Marker> markers;
     };
   };

@@ -8,12 +8,12 @@ module nav_msgs {
   module srv {
     @verbatim (language="comment", text=
       "Get the map as a nav_msgs/OccupancyGrid")
-    @final struct GetMap_Request {
+    struct GetMap_Request {
       uint8 structure_needs_at_least_one_member;
     };
     @verbatim (language="comment", text=
       "The current map hosted by this map service.")
-    @final struct GetMap_Response {
+    struct GetMap_Response {
       nav_msgs::msg::OccupancyGrid map;
     };
   };

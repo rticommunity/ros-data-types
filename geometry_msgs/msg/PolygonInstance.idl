@@ -9,7 +9,7 @@ module geometry_msgs {
     @verbatim (language="comment", text=
       "A specification of a polygon where the first and last points are assumed to be connected" "\n"
       "It includes a unique identification field for disambiguating multiple instances")
-    @final struct PolygonInstance {
+    struct PolygonInstance {
       geometry_msgs::msg::Polygon polygon;
 
       int64 id;

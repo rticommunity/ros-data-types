@@ -34,7 +34,7 @@ module action_msgs {
       "server." "\n"
       "" "\n"
       "For more information, see http://design.ros2.org/articles/actions.html")
-    @final struct GoalStatus {
+    struct GoalStatus {
       @verbatim (language="comment", text=
         "Goal info (contains ID and timestamp).")
       action_msgs::msg::GoalInfo goal_info;

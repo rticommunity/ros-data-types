@@ -7,7 +7,7 @@ module rcl_interfaces {
   module msg {
     @verbatim (language="comment", text=
       "Represents bounds and a step value for a floating point typed parameter.")
-    @final struct FloatingPointRange {
+    struct FloatingPointRange {
       @verbatim (language="comment", text=
         "Start value for valid values, inclusive.")
       double from_value;

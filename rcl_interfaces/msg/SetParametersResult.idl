@@ -8,7 +8,7 @@ module rcl_interfaces {
     @verbatim (language="comment", text=
       "A true value of the same index indicates that the parameter was set" "\n"
       "successfully. A false value indicates the change was rejected.")
-    @final struct SetParametersResult {
+    struct SetParametersResult {
       boolean successful;
 
       @verbatim (language="comment", text=

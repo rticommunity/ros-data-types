@@ -10,7 +10,7 @@ module geometry_msgs {
     @verbatim (language="comment", text=
       "This represents a Polygon with reference coordinate frame and timestamp" "\n"
       "It includes a unique identification field for disambiguating multiple instances")
-    @final struct PolygonInstanceStamped {
+    struct PolygonInstanceStamped {
       std_msgs::msg::Header header;
 
       geometry_msgs::msg::PolygonInstance polygon;

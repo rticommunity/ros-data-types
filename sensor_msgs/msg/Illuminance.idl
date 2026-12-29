@@ -20,7 +20,7 @@ module sensor_msgs {
       " - Luminous intensity (candela/light source output)" "\n"
       " - Luminance (nits/light output per area)" "\n"
       " - Irradiance (watt/area), etc.")
-    @final struct Illuminance {
+    struct Illuminance {
       @verbatim (language="comment", text=
         "timestamp is the time the illuminance was measured" "\n"
         "frame_id is the location and direction of the reading")

@@ -12,7 +12,7 @@ module sensor_msgs {
       "taken, the height and width fields should either match the height and" "\n"
       "width fields for the associated image; or height = width = 0" "\n"
       "indicates that the full resolution image was captured.")
-    @final struct RegionOfInterest {
+    struct RegionOfInterest {
       @verbatim (language="comment", text=
         "Leftmost pixel of the ROI" "\n"
         "(0 if the ROI includes the left edge of the image)")

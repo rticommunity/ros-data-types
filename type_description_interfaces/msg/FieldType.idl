@@ -124,7 +124,7 @@ module type_description_interfaces {
     };
     @verbatim (language="comment", text=
       "Represents the type of a field and related meta-data.")
-    @final struct FieldType {
+    struct FieldType {
       @verbatim (language="comment", text=
         "Identifying number for the type of the field, using one of the above constants.")
       @default (value=0)

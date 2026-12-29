@@ -9,7 +9,7 @@ module sensor_msgs {
   module msg {
     @verbatim (language="comment", text=
       "Measurement from an external time source not actively synchronized with the system clock.")
-    @final struct TimeReference {
+    struct TimeReference {
       @verbatim (language="comment", text=
         "stamp is system time for which measurement was valid" "\n"
         "frame_id is not used")

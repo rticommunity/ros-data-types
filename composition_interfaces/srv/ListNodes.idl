@@ -5,12 +5,12 @@
 
 module composition_interfaces {
   module srv {
-    @final struct ListNodes_Request {
+    struct ListNodes_Request {
       uint8 structure_needs_at_least_one_member;
     };
     @verbatim (language="comment", text=
       "List of full node names including namespace.")
-    @final struct ListNodes_Response {
+    struct ListNodes_Response {
       sequence<string> full_node_names;
 
       @verbatim (language="comment", text=

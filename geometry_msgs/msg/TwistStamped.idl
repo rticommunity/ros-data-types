@@ -9,7 +9,7 @@ module geometry_msgs {
   module msg {
     @verbatim (language="comment", text=
       "A twist with reference coordinate frame and timestamp")
-    @final struct TwistStamped {
+    struct TwistStamped {
       std_msgs::msg::Header header;
 
       geometry_msgs::msg::Twist twist;

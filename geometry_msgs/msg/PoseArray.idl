@@ -9,7 +9,7 @@ module geometry_msgs {
   module msg {
     @verbatim (language="comment", text=
       "An array of poses with a header for global reference.")
-    @final struct PoseArray {
+    struct PoseArray {
       std_msgs::msg::Header header;
 
       sequence<geometry_msgs::msg::Pose> poses;

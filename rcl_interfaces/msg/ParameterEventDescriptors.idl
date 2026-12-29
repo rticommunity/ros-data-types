@@ -10,7 +10,7 @@ module rcl_interfaces {
       "This message contains descriptors of a parameter event." "\n"
       "It was an atomic update." "\n"
       "A specific parameter name can only be in one of the three sets.")
-    @final struct ParameterEventDescriptors {
+    struct ParameterEventDescriptors {
       sequence<rcl_interfaces::msg::ParameterDescriptor> new_parameters;
 
       sequence<rcl_interfaces::msg::ParameterDescriptor> changed_parameters;

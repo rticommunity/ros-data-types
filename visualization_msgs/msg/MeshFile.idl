@@ -7,7 +7,7 @@ module visualization_msgs {
   module msg {
     @verbatim (language="comment", text=
       "Used to send raw mesh files.")
-    @final struct MeshFile {
+    struct MeshFile {
       @verbatim (language="comment", text=
         "The filename is used for both debug purposes and to provide a file extension" "\n"
         "for whatever parser is used.")

@@ -29,7 +29,7 @@ module sensor_msgs {
       "All arrays in this message should have the same size, or be empty." "\n"
       "This is the only way to uniquely associate the joint name with the correct" "\n"
       "states.")
-    @final struct MultiDOFJointState {
+    struct MultiDOFJointState {
       std_msgs::msg::Header header;
 
       sequence<string> joint_names;

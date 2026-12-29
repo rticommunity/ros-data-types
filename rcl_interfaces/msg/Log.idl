@@ -34,7 +34,7 @@ module rcl_interfaces {
       "as well as custom user defined levels." "\n"
       "Since there are several other logging enumeration standard for different implementations," "\n"
       "other logging implementations may need to provide level mappings to match their internal implementations.")
-    @final struct Log {
+    struct Log {
       @verbatim (language="comment", text=
         "Fields" "\n"
         "" "\n"

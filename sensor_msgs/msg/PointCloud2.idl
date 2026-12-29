@@ -16,7 +16,7 @@ module sensor_msgs {
       "The point cloud data may be organized 2d (image-like) or 1d (unordered)." "\n"
       "Point clouds organized as 2d images may be produced by camera depth sensors" "\n"
       "such as stereo or time-of-flight.")
-    @final struct PointCloud2 {
+    struct PointCloud2 {
       @verbatim (language="comment", text=
         "Time of sensor data acquisition, and the coordinate frame ID (for 3d points).")
       std_msgs::msg::Header header;

@@ -9,7 +9,7 @@ module trajectory_msgs {
   module msg {
     @verbatim (language="comment", text=
       "The header is used to specify the coordinate frame and the reference time for the trajectory durations")
-    @final struct MultiDOFJointTrajectory {
+    struct MultiDOFJointTrajectory {
       std_msgs::msg::Header header;
 
       @verbatim (language="comment", text=

@@ -13,7 +13,7 @@ module service_msgs {
       const uint8 RESPONSE_SENT = 2;
       const uint8 RESPONSE_RECEIVED = 3;
     };
-    @final struct ServiceEventInfo {
+    struct ServiceEventInfo {
       @verbatim (language="comment", text=
         "The type of event this message represents")
       uint8 event_type;

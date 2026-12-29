@@ -17,7 +17,7 @@ module sensor_msgs {
       "A covariance matrix of all zeros will be interpreted as \"covariance unknown\"," "\n"
       "and to use the data a covariance will have to be assumed or gotten from some" "\n"
       "other source.")
-    @final struct MagneticField {
+    struct MagneticField {
       @verbatim (language="comment", text=
         "timestamp is the time the" "\n"
         "field was measured" "\n"

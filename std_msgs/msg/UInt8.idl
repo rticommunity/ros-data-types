@@ -10,7 +10,7 @@ module std_msgs {
       "It is deprecated as of Foxy" "\n"
       "It is recommended to create your own semantically meaningful message." "\n"
       "However if you would like to continue using this please use the equivalent in example_msgs.")
-    @final struct UInt8 {
+    struct UInt8 {
       uint8 data;
     };
   };

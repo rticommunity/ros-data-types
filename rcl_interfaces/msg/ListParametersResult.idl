@@ -7,7 +7,7 @@ module rcl_interfaces {
   module msg {
     @verbatim (language="comment", text=
       "The resulting parameters under the given prefixes.")
-    @final struct ListParametersResult {
+    struct ListParametersResult {
       sequence<string> names;
 
       @verbatim (language="comment", text=

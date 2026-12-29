@@ -8,7 +8,7 @@ module geometry_msgs {
   module msg {
     @verbatim (language="comment", text=
       "This represents force in free space, separated into its linear and angular parts.")
-    @final struct Wrench {
+    struct Wrench {
       geometry_msgs::msg::Vector3 force;
 
       geometry_msgs::msg::Vector3 torque;

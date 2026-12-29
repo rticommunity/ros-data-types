@@ -16,7 +16,7 @@ module visualization_msgs {
       "in the same frame." "\n"
       "Otherwise, you might receive feedback in a different frame." "\n"
       "For rviz, this will be the current 'fixed frame' set by the user.")
-    @final struct InteractiveMarker {
+    struct InteractiveMarker {
       std_msgs::msg::Header header;
 
       @verbatim (language="comment", text=

@@ -9,7 +9,7 @@ module rcl_interfaces {
   module msg {
     @verbatim (language="comment", text=
       "This is the message to communicate a parameter's descriptor.")
-    @final struct ParameterDescriptor {
+    struct ParameterDescriptor {
       @verbatim (language="comment", text=
         "The name of the parameter.")
       string name;

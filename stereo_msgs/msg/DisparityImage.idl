@@ -11,7 +11,7 @@ module stereo_msgs {
     @verbatim (language="comment", text=
       "Separate header for compatibility with current TimeSynchronizer." "\n"
       "Likely to be removed in a later release, use image.header instead.")
-    @final struct DisparityImage {
+    struct DisparityImage {
       std_msgs::msg::Header header;
 
       @verbatim (language="comment", text=

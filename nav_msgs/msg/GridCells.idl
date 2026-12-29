@@ -9,7 +9,7 @@ module nav_msgs {
   module msg {
     @verbatim (language="comment", text=
       "An array of cells in a 2D grid")
-    @final struct GridCells {
+    struct GridCells {
       std_msgs::msg::Header header;
 
       @verbatim (language="comment", text=

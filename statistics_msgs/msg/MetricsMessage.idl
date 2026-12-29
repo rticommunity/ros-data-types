@@ -18,7 +18,7 @@ module statistics_msgs {
       "  - sample count" "\n"
       "" "\n"
       "These are all represented as different 'StatisticDataPoint's.")
-    @final struct MetricsMessage {
+    struct MetricsMessage {
       @verbatim (language="comment", text=
         "Name metric measurement source, e.g., node, topic, or process name")
       string measurement_source_name;

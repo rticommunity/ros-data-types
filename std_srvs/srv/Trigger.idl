@@ -5,10 +5,10 @@
 
 module std_srvs {
   module srv {
-    @final struct Trigger_Request {
+    struct Trigger_Request {
       uint8 structure_needs_at_least_one_member;
     };
-    @final struct Trigger_Response {
+    struct Trigger_Response {
       @verbatim (language="comment", text=
         "indicate successful run of triggered service")
       boolean success;

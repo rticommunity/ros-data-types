@@ -9,7 +9,7 @@ module visualization_msgs {
     @verbatim (language="comment", text=
       "Identifying string. Must be unique in the topic namespace" "\n"
       "that this server works on.")
-    @final struct InteractiveMarkerInit {
+    struct InteractiveMarkerInit {
       string server_id;
 
       @verbatim (language="comment", text=

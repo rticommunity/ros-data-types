@@ -11,12 +11,12 @@ module rcl_interfaces {
       "A list of parameters to set atomically." "\n"
       "" "\n"
       "This call will either set all values, or none of the values.")
-    @final struct SetParametersAtomically_Request {
+    struct SetParametersAtomically_Request {
       sequence<rcl_interfaces::msg::Parameter> parameters;
     };
     @verbatim (language="comment", text=
       "Indicates whether setting all of the parameters succeeded or not and why.")
-    @final struct SetParametersAtomically_Response {
+    struct SetParametersAtomically_Response {
       rcl_interfaces::msg::SetParametersResult result;
     };
   };

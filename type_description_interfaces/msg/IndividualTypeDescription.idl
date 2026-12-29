@@ -8,7 +8,7 @@ module type_description_interfaces {
   module msg {
     @verbatim (language="comment", text=
       "Represents a single type, without the types it references, if any.")
-    @final struct IndividualTypeDescription {
+    struct IndividualTypeDescription {
       @verbatim (language="comment", text=
         "Name of the type." "\n"
         "This is limited to 255 characters." "\n"

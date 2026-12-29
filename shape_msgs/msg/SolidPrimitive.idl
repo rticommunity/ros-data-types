@@ -33,7 +33,7 @@ module shape_msgs {
     @verbatim (language="comment", text=
       "Defines box, sphere, cylinder, cone and prism." "\n"
       "All shapes are defined to have their bounding boxes centered around 0,0,0.")
-    @final struct SolidPrimitive {
+    struct SolidPrimitive {
       @verbatim (language="comment", text=
         "The type of the shape")
       uint8 type;

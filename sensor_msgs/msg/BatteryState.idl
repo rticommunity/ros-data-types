@@ -53,7 +53,7 @@ module sensor_msgs {
         "Valve Regulated Lead-Acid battery")
       const uint8 POWER_SUPPLY_TECHNOLOGY_VRLA = 8;
     };
-    @final struct BatteryState {
+    struct BatteryState {
       std_msgs::msg::Header header;
 
       @verbatim (language="comment", text=

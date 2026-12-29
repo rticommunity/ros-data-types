@@ -21,7 +21,7 @@ module sensor_msgs {
     @verbatim (language="comment", text=
       "This message holds the description of one point entry in the" "\n"
       "PointCloud2 message format.")
-    @final struct PointField {
+    struct PointField {
       @verbatim (language="comment", text=
         "Common PointField names are x, y, z, intensity, rgb, rgba" "\n"
         "Name of field")

@@ -9,7 +9,7 @@ module lifecycle_msgs {
   module msg {
     @verbatim (language="comment", text=
       "The transition id and label of this description.")
-    @final struct TransitionDescription {
+    struct TransitionDescription {
       lifecycle_msgs::msg::Transition transition;
 
       @verbatim (language="comment", text=

@@ -10,7 +10,7 @@ module lifecycle_msgs {
   module msg {
     @verbatim (language="comment", text=
       "The time point at which this event occurred.")
-    @final struct TransitionEvent {
+    struct TransitionEvent {
       builtin_interfaces::msg::Time stamp;
 
       @verbatim (language="comment", text=

@@ -43,7 +43,7 @@ module visualization_msgs {
       " - robot" "\n"
       "   - pr2" "\n"
       "   - turtle")
-    @final struct MenuEntry {
+    struct MenuEntry {
       @verbatim (language="comment", text=
         "ID is a number for each menu entry.  Must be unique within the" "\n"
         "control, and should never be 0.")

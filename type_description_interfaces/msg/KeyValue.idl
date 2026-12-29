@@ -7,7 +7,7 @@ module type_description_interfaces {
   module msg {
     @verbatim (language="comment", text=
       "Represents an arbitrary key-value pair for application-specific information.")
-    @final struct KeyValue {
+    struct KeyValue {
       string key;
 
       string value;

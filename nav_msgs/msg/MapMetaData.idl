@@ -9,7 +9,7 @@ module nav_msgs {
   module msg {
     @verbatim (language="comment", text=
       "This hold basic information about the characteristics of the OccupancyGrid")
-    @final struct MapMetaData {
+    struct MapMetaData {
       @verbatim (language="comment", text=
         "The time at which the map was loaded")
       builtin_interfaces::msg::Time map_load_time;

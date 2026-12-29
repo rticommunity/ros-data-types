@@ -8,7 +8,7 @@ module rosgraph_msgs {
     typedef uint8 uint8__32[32];
     @verbatim (language="comment", text=
       "RIHS spec version")
-    @final struct TypeHash {
+    struct TypeHash {
       @default (value=1)
       uint8 version;
 

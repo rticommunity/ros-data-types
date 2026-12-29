@@ -10,7 +10,7 @@ module sensor_msgs {
       "Single reading from a relative humidity sensor." "\n"
       "Defines the ratio of partial pressure of water vapor to the saturated vapor" "\n"
       "pressure at a temperature.")
-    @final struct RelativeHumidity {
+    struct RelativeHumidity {
       @verbatim (language="comment", text=
         "timestamp of the measurement" "\n"
         "frame_id is the location of the humidity sensor")

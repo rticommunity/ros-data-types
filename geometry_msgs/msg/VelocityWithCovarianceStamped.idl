@@ -20,7 +20,7 @@ module geometry_msgs {
       "" "\n"
       "This message is the covariance-bearing analogue of" "\n"
       "'geometry_msgs/VelocityStamped'.")
-    @final struct VelocityWithCovarianceStamped {
+    struct VelocityWithCovarianceStamped {
       std_msgs::msg::Header header;
 
       string body_frame_id;

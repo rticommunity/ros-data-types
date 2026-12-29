@@ -5,7 +5,7 @@
 
 module std_msgs {
   module msg {
-    @final struct Empty {
+    struct Empty {
       uint8 structure_needs_at_least_one_member;
     };
   };

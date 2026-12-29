@@ -12,7 +12,7 @@ module nav_msgs {
   module msg {
     @verbatim (language="comment", text=
       "Trajectory point state")
-    @final struct TrajectoryPoint {
+    struct TrajectoryPoint {
       @verbatim (language="comment", text=
         "Absolute time and frame of reference of the point along a trajectory")
       std_msgs::msg::Header header;

@@ -13,7 +13,7 @@ module rcl_interfaces {
       "For more information about parameters and naming rules, see:" "\n"
       "https://design.ros2.org/articles/ros_parameters.html" "\n"
       "https://github.com/ros2/design/pull/241")
-    @final struct GetParameters_Request {
+    struct GetParameters_Request {
       @verbatim (language="comment", text=
         "A list of parameter names to get.")
       sequence<string> names;
@@ -22,7 +22,7 @@ module rcl_interfaces {
       "List of values which is the same length and order as the provided names. If a" "\n"
       "parameter was not yet set, the value will have PARAMETER_NOT_SET as the" "\n"
       "type.")
-    @final struct GetParameters_Response {
+    struct GetParameters_Response {
       sequence<rcl_interfaces::msg::ParameterValue> values;
     };
   };

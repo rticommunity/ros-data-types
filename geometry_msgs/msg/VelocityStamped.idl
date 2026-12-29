@@ -11,7 +11,7 @@ module geometry_msgs {
       "This expresses the timestamped velocity vector of a frame 'body_frame_id' in the reference frame 'reference_frame_id' expressed from arbitrary observation frame 'header.frame_id'." "\n"
       "- If the 'body_frame_id' and 'header.frame_id' are identical, the velocity is observed and defined in the local coordinates system of the body" "\n"
       "  which is the usual use-case in mobile robotics and is also known as a body twist.")
-    @final struct VelocityStamped {
+    struct VelocityStamped {
       std_msgs::msg::Header header;
 
       string body_frame_id;

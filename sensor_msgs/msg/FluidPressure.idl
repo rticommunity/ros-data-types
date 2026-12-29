@@ -12,7 +12,7 @@ module sensor_msgs {
       "atmospheric or barometric pressure." "\n"
       "" "\n"
       "This message is not appropriate for force/pressure contact sensors.")
-    @final struct FluidPressure {
+    struct FluidPressure {
       @verbatim (language="comment", text=
         "timestamp of the measurement" "\n"
         "frame_id is the location of the pressure sensor")

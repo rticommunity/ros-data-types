@@ -37,7 +37,7 @@ module sensor_msgs {
       "Whether to output an augmented fix is determined by both the fix" "\n"
       "type and the last time differential corrections were received.  A" "\n"
       "fix is valid when status >= STATUS_FIX.")
-    @final struct NavSatStatus {
+    struct NavSatStatus {
       @verbatim (language="comment", text=
         "STATUS_UNKNOWN")
       @default (value=-2)

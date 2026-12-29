@@ -8,7 +8,7 @@ module sensor_msgs {
   module msg {
     @verbatim (language="comment", text=
       "Reports the state of a joystick's axes and buttons.")
-    @final struct Joy {
+    struct Joy {
       @verbatim (language="comment", text=
         "The timestamp is the time at which data is received from the joystick.")
       std_msgs::msg::Header header;

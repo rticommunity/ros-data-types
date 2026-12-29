@@ -8,13 +8,13 @@ module rcl_interfaces {
   module srv {
     @verbatim (language="comment", text=
       "A list of logger names to get.")
-    @final struct GetLoggerLevels_Request {
+    struct GetLoggerLevels_Request {
       sequence<string> names;
     };
     @verbatim (language="comment", text=
       "List of logger levels which is the same order as the provided names. If a" "\n"
       "logger was not yet set, the value will have 'unknown' as the value.")
-    @final struct GetLoggerLevels_Response {
+    struct GetLoggerLevels_Response {
       sequence<rcl_interfaces::msg::LoggerLevel> levels;
     };
   };

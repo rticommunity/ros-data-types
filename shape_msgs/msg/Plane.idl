@@ -13,7 +13,7 @@ module shape_msgs {
       "b := coef[1]" "\n"
       "c := coef[2]" "\n"
       "d := coef[3]")
-    @final struct Plane {
+    struct Plane {
       double__4 coef;
     };
   };

@@ -8,7 +8,7 @@ module action_msgs {
   module msg {
     @verbatim (language="comment", text=
       "An array of goal statuses.")
-    @final struct GoalStatusArray {
+    struct GoalStatusArray {
       sequence<action_msgs::msg::GoalStatus> status_list;
     };
   };

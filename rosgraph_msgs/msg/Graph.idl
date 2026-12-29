@@ -8,7 +8,7 @@ module rosgraph_msgs {
   module msg {
     @verbatim (language="comment", text=
       "Represents a ROS node graph, which is only a collection of nodes")
-    @final struct Graph {
+    struct Graph {
       sequence<rosgraph_msgs::msg::Node> nodes;
     };
   };

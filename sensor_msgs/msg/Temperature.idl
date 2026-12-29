@@ -8,7 +8,7 @@ module sensor_msgs {
   module msg {
     @verbatim (language="comment", text=
       "Single temperature reading.")
-    @final struct Temperature {
+    struct Temperature {
       @verbatim (language="comment", text=
         "timestamp is the time the temperature was measured" "\n"
         "frame_id is the location of the temperature reading")

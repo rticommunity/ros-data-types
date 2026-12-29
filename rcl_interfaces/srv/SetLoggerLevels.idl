@@ -9,12 +9,12 @@ module rcl_interfaces {
   module srv {
     @verbatim (language="comment", text=
       "A list of loggers to set.")
-    @final struct SetLoggerLevels_Request {
+    struct SetLoggerLevels_Request {
       sequence<rcl_interfaces::msg::LoggerLevel> levels;
     };
     @verbatim (language="comment", text=
       "Indicates whether setting each logger succeeded or not and why.")
-    @final struct SetLoggerLevels_Response {
+    struct SetLoggerLevels_Response {
       sequence<rcl_interfaces::msg::SetLoggerLevelsResult> results;
     };
   };

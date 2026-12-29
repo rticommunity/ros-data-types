@@ -9,7 +9,7 @@ module geometry_msgs {
   module msg {
     @verbatim (language="comment", text=
       "This represents an estimated accel with reference coordinate frame and timestamp.")
-    @final struct AccelWithCovarianceStamped {
+    struct AccelWithCovarianceStamped {
       std_msgs::msg::Header header;
 
       geometry_msgs::msg::AccelWithCovariance accel;

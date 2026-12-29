@@ -7,12 +7,12 @@ module composition_interfaces {
   module srv {
     @verbatim (language="comment", text=
       "Container specific unique id of a loaded node.")
-    @final struct UnloadNode_Request {
+    struct UnloadNode_Request {
       uint64 unique_id;
     };
     @verbatim (language="comment", text=
       "True if the node existed and was unloaded.")
-    @final struct UnloadNode_Response {
+    struct UnloadNode_Response {
       boolean success;
 
       @verbatim (language="comment", text=

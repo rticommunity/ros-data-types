@@ -8,7 +8,7 @@ module shape_msgs {
     typedef uint32 uint32__3[3];
     @verbatim (language="comment", text=
       "Definition of a triangle's vertices.")
-    @final struct MeshTriangle {
+    struct MeshTriangle {
       uint32__3 vertex_indices;
     };
   };

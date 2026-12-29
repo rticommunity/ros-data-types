@@ -20,7 +20,7 @@ module visualization_msgs {
     };
     @verbatim (language="comment", text=
       "Time/frame info.")
-    @final struct InteractiveMarkerFeedback {
+    struct InteractiveMarkerFeedback {
       std_msgs::msg::Header header;
 
       @verbatim (language="comment", text=

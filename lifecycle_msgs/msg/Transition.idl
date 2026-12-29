@@ -66,7 +66,7 @@ module lifecycle_msgs {
     @verbatim (language="comment", text=
       "Default values for transitions as described in:" "\n"
       "http://design.ros2.org/articles/node_lifecycle.html")
-    @final struct Transition {
+    struct Transition {
       @verbatim (language="comment", text=
         "Fields" "\n"
         "" "\n"

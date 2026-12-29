@@ -11,7 +11,7 @@ module rcl_interfaces {
     };
     @verbatim (language="comment", text=
       "Recursively get parameters with unlimited depth.")
-    @final struct ListParameters_Request {
+    struct ListParameters_Request {
       @verbatim (language="comment", text=
         "The list of parameter prefixes to query.")
       sequence<string> prefixes;
@@ -24,7 +24,7 @@ module rcl_interfaces {
     };
     @verbatim (language="comment", text=
       "The list of parameter names and their prefixes.")
-    @final struct ListParameters_Response {
+    struct ListParameters_Response {
       rcl_interfaces::msg::ListParametersResult result;
     };
   };

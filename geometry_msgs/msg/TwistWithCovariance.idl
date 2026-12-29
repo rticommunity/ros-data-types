@@ -3,14 +3,13 @@
 // generated code does not contain a copyright notice
 
 #include "geometry_msgs/msg/Twist.idl"
-#include "helper/msg/Helper.idl"
 
 module geometry_msgs {
   module msg {
-    // typedef double double__36[36];
+    typedef double double__36[36];
     @verbatim (language="comment", text=
       "This expresses velocity in free space with uncertainty.")
-    @final struct TwistWithCovariance {
+    struct TwistWithCovariance {
       geometry_msgs::msg::Twist twist;
 
       @verbatim (language="comment", text=

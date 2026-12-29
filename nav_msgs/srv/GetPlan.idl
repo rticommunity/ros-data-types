@@ -9,7 +9,7 @@ module nav_msgs {
   module srv {
     @verbatim (language="comment", text=
       "Get a plan from the current position to the goal Pose")
-    @final struct GetPlan_Request {
+    struct GetPlan_Request {
       @verbatim (language="comment", text=
         "The start pose for the plan")
       geometry_msgs::msg::PoseStamped start;
@@ -25,7 +25,7 @@ module nav_msgs {
     };
     @verbatim (language="comment", text=
       "Array of poses from start to goal if one was successfully found.")
-    @final struct GetPlan_Response {
+    struct GetPlan_Response {
       nav_msgs::msg::Path plan;
     };
   };

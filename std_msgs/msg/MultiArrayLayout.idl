@@ -11,7 +11,7 @@ module std_msgs {
       "It is deprecated as of Foxy" "\n"
       "It is recommended to create your own semantically meaningful message." "\n"
       "However if you would like to continue using this please use the equivalent in example_msgs.")
-    @final struct MultiArrayLayout {
+    struct MultiArrayLayout {
       @verbatim (language="comment", text=
         "The multiarray declares a generic multi-dimensional array of a" "\n"
         "particular data type.  Dimensions are ordered from outer most" "\n"

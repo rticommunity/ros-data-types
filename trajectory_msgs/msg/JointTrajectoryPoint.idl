@@ -10,7 +10,7 @@ module trajectory_msgs {
       "Each trajectory point specifies either positions[, velocities[, accelerations]]" "\n"
       "or positions[, effort] for the trajectory to be executed." "\n"
       "All specified values are in the same order as the joint names in JointTrajectory.msg.")
-    @final struct JointTrajectoryPoint {
+    struct JointTrajectoryPoint {
       @verbatim (language="comment", text=
         "Single DOF joint positions for each joint relative to their \"0\" position." "\n"
         "The units depend on the specific joint type: radians for revolute or" "\n"

@@ -12,7 +12,7 @@ module nav_msgs {
       "This represents an estimate of a position and velocity in free space." "\n"
       "The pose in this message should be specified in the coordinate frame given by header.frame_id" "\n"
       "The twist in this message should be specified in the coordinate frame given by the child_frame_id")
-    @final struct Odometry {
+    struct Odometry {
       @verbatim (language="comment", text=
         "Includes the frame id of the pose parent.")
       std_msgs::msg::Header header;

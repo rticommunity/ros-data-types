@@ -43,7 +43,7 @@ module lifecycle_msgs {
     @verbatim (language="comment", text=
       "Primary state definitions as depicted in:" "\n"
       "http://design.ros2.org/articles/node_lifecycle.html")
-    @final struct State {
+    struct State {
       @verbatim (language="comment", text=
         "The state id value from the above definitions.")
       uint8 id;

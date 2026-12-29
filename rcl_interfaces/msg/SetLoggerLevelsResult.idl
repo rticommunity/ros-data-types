@@ -7,7 +7,7 @@ module rcl_interfaces {
   module msg {
     @verbatim (language="comment", text=
       "True when succeed, false when failed.")
-    @final struct SetLoggerLevelsResult {
+    struct SetLoggerLevelsResult {
       boolean successful;
 
       @verbatim (language="comment", text=

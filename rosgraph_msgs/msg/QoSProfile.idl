@@ -41,7 +41,7 @@ module rosgraph_msgs {
       "Note that SYSTEM_DEFAULT and BEST_AVAILABLE values cannot be an observed value," "\n"
       "because they resolve concretely at runtime." "\n"
       "They are included here for completeness to match the data structures in RMW")
-    @final struct QoSProfile {
+    struct QoSProfile {
       @verbatim (language="comment", text=
         "Depth of the message queue (only meaningful when history==KEEP_LAST)")
       uint32 depth;

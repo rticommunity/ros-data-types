@@ -10,7 +10,7 @@ module trajectory_msgs {
     @verbatim (language="comment", text=
       "The header is used to specify the coordinate frame and the reference time for" "\n"
       "the trajectory durations")
-    @final struct JointTrajectory {
+    struct JointTrajectory {
       std_msgs::msg::Header header;
 
       @verbatim (language="comment", text=

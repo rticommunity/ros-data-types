@@ -5,10 +5,10 @@
 
 module std_srvs {
   module srv {
-    @final struct Empty_Request {
+    struct Empty_Request {
       uint8 structure_needs_at_least_one_member;
     };
-    @final struct Empty_Response {
+    struct Empty_Response {
       uint8 structure_needs_at_least_one_member;
     };
   };

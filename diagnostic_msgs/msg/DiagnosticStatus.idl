@@ -16,7 +16,7 @@ module diagnostic_msgs {
     };
     @verbatim (language="comment", text=
       "This message holds the status of an individual component of the robot.")
-    @final struct DiagnosticStatus {
+    struct DiagnosticStatus {
       @verbatim (language="comment", text=
         "Level of operation enumerated above.")
       octet level;

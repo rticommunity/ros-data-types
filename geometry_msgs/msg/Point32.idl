@@ -13,7 +13,7 @@ module geometry_msgs {
       "" "\n"
       "This message is designed to take up less space when sending" "\n"
       "lots of points at once, as in the case of a PointCloud.")
-    @final struct Point32 {
+    struct Point32 {
       float x;
 
       float y;

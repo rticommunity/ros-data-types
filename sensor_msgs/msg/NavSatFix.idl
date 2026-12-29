@@ -20,7 +20,7 @@ module sensor_msgs {
       "Navigation Satellite fix for any Global Navigation Satellite System" "\n"
       "" "\n"
       "Specified using the WGS 84 reference ellipsoid")
-    @final struct NavSatFix {
+    struct NavSatFix {
       @verbatim (language="comment", text=
         "header.stamp specifies the ROS time for this measurement (the" "\n"
         "       corresponding satellite time may be reported using the" "\n"

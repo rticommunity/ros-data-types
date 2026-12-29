@@ -9,7 +9,7 @@ module nav_msgs {
   module msg {
     @verbatim (language="comment", text=
       "This represents a 2-D grid map")
-    @final struct OccupancyGrid {
+    struct OccupancyGrid {
       std_msgs::msg::Header header;
 
       @verbatim (language="comment", text=

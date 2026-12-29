@@ -9,7 +9,7 @@ module shape_msgs {
   module msg {
     @verbatim (language="comment", text=
       "Definition of a mesh.")
-    @final struct Mesh {
+    struct Mesh {
       @verbatim (language="comment", text=
         "List of triangles; the index values refer to positions in vertices[].")
       sequence<shape_msgs::msg::MeshTriangle> triangles;

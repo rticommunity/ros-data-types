@@ -8,7 +8,7 @@ module builtin_interfaces {
     @verbatim (language="comment", text=
       "This message communicates ROS Time defined here:" "\n"
       "https://design.ros2.org/articles/clock_and_time.html")
-    @final struct Time {
+    struct Time {
       @verbatim (language="comment", text=
         "The seconds component, valid over all int32 values.")
       int32 sec;

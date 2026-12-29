@@ -22,7 +22,7 @@ module sensor_msgs {
       "          in order." "\n"
       "  \"intensity\" - laser or pixel intensity." "\n"
       "  \"distance\"")
-    @final struct ChannelFloat32 {
+    struct ChannelFloat32 {
       @verbatim (language="comment", text=
         "The channel name should give semantics of the channel (e.g." "\n"
         "\"intensity\" instead of \"value\").")

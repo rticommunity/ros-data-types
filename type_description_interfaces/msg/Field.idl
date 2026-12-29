@@ -8,7 +8,7 @@ module type_description_interfaces {
   module msg {
     @verbatim (language="comment", text=
       "Represents a single field in a type.")
-    @final struct Field {
+    struct Field {
       @verbatim (language="comment", text=
         "Name of the field.")
       string name;

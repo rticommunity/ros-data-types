@@ -3,14 +3,13 @@
 // generated code does not contain a copyright notice
 
 #include "geometry_msgs/msg/Accel.idl"
-#include "helper/msg/Helper.idl"
 
 module geometry_msgs {
   module msg {
-    // typedef double double__36[36];
+    typedef double double__36[36];
     @verbatim (language="comment", text=
       "This expresses acceleration in free space with uncertainty.")
-    @final struct AccelWithCovariance {
+    struct AccelWithCovariance {
       geometry_msgs::msg::Accel accel;
 
       @verbatim (language="comment", text=

@@ -13,7 +13,7 @@ module rosgraph_msgs {
     @verbatim (language="comment", text=
       "Represents the observable runtime state of a ROS Node" "\n"
       "Therefore, does not perfectly align with the abstract specification which created it.")
-    @final struct Node {
+    struct Node {
       @verbatim (language="comment", text=
         "Fully qualified node name (FQN)")
       string name;

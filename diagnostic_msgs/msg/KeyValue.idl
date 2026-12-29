@@ -7,7 +7,7 @@ module diagnostic_msgs {
   module msg {
     @verbatim (language="comment", text=
       "What to label this value when viewing.")
-    @final struct KeyValue {
+    struct KeyValue {
       string key;
 
       @verbatim (language="comment", text=

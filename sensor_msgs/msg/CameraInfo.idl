@@ -33,7 +33,7 @@ module sensor_msgs {
       "If the camera is uncalibrated, the matrices D, K, R, P should be left" "\n"
       "zeroed out. In particular, clients may assume that K == 0.0" "\n"
       "indicates an uncalibrated camera.")
-    @final struct CameraInfo {
+    struct CameraInfo {
       @verbatim (language="comment", text=
         "                    Image acquisition info                          #" "\n"
         "" "\n"

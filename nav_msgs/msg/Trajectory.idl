@@ -9,7 +9,7 @@ module nav_msgs {
   module msg {
     @verbatim (language="comment", text=
       "An array of trajectory points that represents a trajectory for a robot to follow.")
-    @final struct Trajectory {
+    struct Trajectory {
       @verbatim (language="comment", text=
         "Indicates the frame_id in which the planner ran and timestamp represents when the trajectory was generated.")
       std_msgs::msg::Header header;

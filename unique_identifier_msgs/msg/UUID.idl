@@ -11,7 +11,7 @@ module unique_identifier_msgs {
       "" "\n"
       " http://en.wikipedia.org/wiki/Universally_unique_identifier" "\n"
       " http://tools.ietf.org/html/rfc4122.html")
-    @final struct UUID {
+    struct UUID {
       uint8__16 uuid;
     };
   };

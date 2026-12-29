@@ -12,7 +12,7 @@ module sensor_msgs {
     };
     @verbatim (language="comment", text=
       "Declare of the type of feedback")
-    @final struct JoyFeedback {
+    struct JoyFeedback {
       uint8 type;
 
       @verbatim (language="comment", text=

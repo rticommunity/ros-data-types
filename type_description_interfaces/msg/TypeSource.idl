@@ -7,7 +7,7 @@ module type_description_interfaces {
   module msg {
     @verbatim (language="comment", text=
       "Represents the original source of a ROS 2 interface definition.")
-    @final struct TypeSource {
+    struct TypeSource {
       @verbatim (language="comment", text=
         "ROS interface type name, in PACKAGE/NAMESPACE/TYPENAME format.")
       string type_name;

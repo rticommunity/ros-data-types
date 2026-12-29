@@ -11,7 +11,7 @@ module sensor_msgs {
     @verbatim (language="comment", text=
       "THIS MESSAGE IS DEPRECATED AS OF FOXY" "\n"
       "Please use sensor_msgs/PointCloud2")
-    @final struct PointCloud {
+    struct PointCloud {
       @verbatim (language="comment", text=
         "This message holds a collection of 3d points, plus optional additional" "\n"
         "information about each point." "\n"

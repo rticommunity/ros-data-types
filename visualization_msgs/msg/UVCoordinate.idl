@@ -8,7 +8,7 @@ module visualization_msgs {
     @verbatim (language="comment", text=
       "Location of the pixel as a ratio of the width of a 2D texture." "\n"
       "Values should be in range:.")
-    @final struct UVCoordinate {
+    struct UVCoordinate {
       float u;
 
       float v;

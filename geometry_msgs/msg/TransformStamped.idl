@@ -18,7 +18,7 @@ module geometry_msgs {
       "The child_frame_id is necessary in addition to the frame_id" "\n"
       "in the Header to communicate the full reference for the transform" "\n"
       "in a self contained message.")
-    @final struct TransformStamped {
+    struct TransformStamped {
       @verbatim (language="comment", text=
         "The frame id in the header is used as the reference frame of this transform.")
       std_msgs::msg::Header header;

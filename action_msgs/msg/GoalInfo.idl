@@ -9,7 +9,7 @@ module action_msgs {
   module msg {
     @verbatim (language="comment", text=
       "Goal ID")
-    @final struct GoalInfo {
+    struct GoalInfo {
       unique_identifier_msgs::msg::UUID goal_id;
 
       @verbatim (language="comment", text=

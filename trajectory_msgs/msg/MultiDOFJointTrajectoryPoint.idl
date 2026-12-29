@@ -10,7 +10,7 @@ module trajectory_msgs {
   module msg {
     @verbatim (language="comment", text=
       "Each multi-dof joint can specify a transform (up to 6 DOF).")
-    @final struct MultiDOFJointTrajectoryPoint {
+    struct MultiDOFJointTrajectoryPoint {
       sequence<geometry_msgs::msg::Transform> transforms;
 
       @verbatim (language="comment", text=

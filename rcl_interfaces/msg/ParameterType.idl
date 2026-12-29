@@ -21,7 +21,7 @@ module rcl_interfaces {
     };
     @verbatim (language="comment", text=
       "These types correspond to the value that is set in the ParameterValue message.")
-    @final struct ParameterType {
+    struct ParameterType {
       uint8 structure_needs_at_least_one_member;
     };
   };

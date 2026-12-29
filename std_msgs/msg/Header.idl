@@ -10,7 +10,7 @@ module std_msgs {
       "Standard metadata for higher-level stamped data types." "\n"
       "This is generally used to communicate timestamped data" "\n"
       "in a particular coordinate frame.")
-    @final struct Header {
+    struct Header {
       @verbatim (language="comment", text=
         "Two-integer timestamp that is expressed as seconds and nanoseconds.")
       builtin_interfaces::msg::Time stamp;

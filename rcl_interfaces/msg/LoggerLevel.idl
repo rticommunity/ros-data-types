@@ -15,7 +15,7 @@ module rcl_interfaces {
     };
     @verbatim (language="comment", text=
       "All available logger levels; these correspond to the enum in rcutils/logger.h")
-    @final struct LoggerLevel {
+    struct LoggerLevel {
       @verbatim (language="comment", text=
         "The logger name.")
       string name;

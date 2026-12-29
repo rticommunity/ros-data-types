@@ -8,7 +8,7 @@ module composition_interfaces {
   module srv {
     @verbatim (language="comment", text=
       "The ROS package in which the composable node can be found.")
-    @final struct LoadNode_Request {
+    struct LoadNode_Request {
       string package_name;
 
       @verbatim (language="comment", text=
@@ -48,7 +48,7 @@ module composition_interfaces {
     };
     @verbatim (language="comment", text=
       "True if the node was successfully loaded.")
-    @final struct LoadNode_Response {
+    struct LoadNode_Response {
       boolean success;
 
       @verbatim (language="comment", text=

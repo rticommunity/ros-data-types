@@ -19,7 +19,7 @@ module statistics_msgs {
       "One example is that standard deviation is only available when there are two or more data points but there is only one," "\n"
       "and in this case the value would be nan." "\n"
       "+inf and -inf are not allowed.")
-    @final struct StatisticDataPoint {
+    struct StatisticDataPoint {
       @verbatim (language="comment", text=
         "The statistic type of this data point, defined in StatisticDataType.msg" "\n"
         "Default value should be StatisticDataType.STATISTICS_DATA_TYPE_UNINITIALIZED (0).")

@@ -9,7 +9,7 @@ module rosgraph_msgs {
   module msg {
     @verbatim (language="comment", text=
       "Describes a single Service endpoint, which may be a Server or Client")
-    @final struct Service {
+    struct Service {
       @verbatim (language="comment", text=
         "Fully qualified name of the Service")
       string name;

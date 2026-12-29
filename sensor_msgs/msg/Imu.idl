@@ -23,7 +23,7 @@ module sensor_msgs {
       "orientation estimate), please set element 0 of the associated covariance matrix to -1" "\n"
       "If you are interpreting this message, please check for a value of -1 in the first element of each" "\n"
       "covariance matrix, and disregard the associated estimate.")
-    @final struct Imu {
+    struct Imu {
       std_msgs::msg::Header header;
 
       geometry_msgs::msg::Quaternion orientation;

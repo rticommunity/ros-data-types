@@ -11,7 +11,7 @@ module rcl_interfaces {
       "This message contains a parameter event." "\n"
       "Because the parameter event was an atomic update, a specific parameter name" "\n"
       "can only be in one of the three sets.")
-    @final struct ParameterEvent {
+    struct ParameterEvent {
       @verbatim (language="comment", text=
         "The time stamp when this parameter event occurred.")
       builtin_interfaces::msg::Time stamp;

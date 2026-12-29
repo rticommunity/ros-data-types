@@ -11,7 +11,7 @@ module std_msgs {
       "It is deprecated as of Foxy" "\n"
       "It is recommended to create your own semantically meaningful message." "\n"
       "However if you would like to continue using this please use the equivalent in example_msgs.")
-    @final struct ByteMultiArray {
+    struct ByteMultiArray {
       @verbatim (language="comment", text=
         "Please look at the MultiArrayLayout message definition for" "\n"
         "documentation on all multiarrays." "\n"

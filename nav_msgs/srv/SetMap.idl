@@ -9,7 +9,7 @@ module nav_msgs {
   module srv {
     @verbatim (language="comment", text=
       "Set a new map together with an initial pose")
-    @final struct SetMap_Request {
+    struct SetMap_Request {
       @verbatim (language="comment", text=
         "Requested 2D map to be set.")
       nav_msgs::msg::OccupancyGrid map;
@@ -18,7 +18,7 @@ module nav_msgs {
         "Estimated initial pose when setting new map.")
       geometry_msgs::msg::PoseWithCovarianceStamped initial_pose;
     };
-    @final struct SetMap_Response {
+    struct SetMap_Response {
       @verbatim (language="comment", text=
         "True if the map was successfully set, false otherwise.")
       boolean success;

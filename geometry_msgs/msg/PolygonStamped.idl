@@ -9,7 +9,7 @@ module geometry_msgs {
   module msg {
     @verbatim (language="comment", text=
       "This represents a Polygon with reference coordinate frame and timestamp")
-    @final struct PolygonStamped {
+    struct PolygonStamped {
       std_msgs::msg::Header header;
 
       geometry_msgs::msg::Polygon polygon;

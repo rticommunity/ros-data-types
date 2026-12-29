@@ -9,7 +9,7 @@ module geometry_msgs {
   module msg {
     @verbatim (language="comment", text=
       "This represents an orientation with reference coordinate frame and timestamp.")
-    @final struct QuaternionStamped {
+    struct QuaternionStamped {
       std_msgs::msg::Header header;
 
       geometry_msgs::msg::Quaternion quaternion;

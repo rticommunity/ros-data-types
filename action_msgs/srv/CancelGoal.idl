@@ -16,7 +16,7 @@ module action_msgs {
       "  given ID regardless of the time it was accepted." "\n"
       "- If the goal ID is not zero and timestamp is not zero, cancel the goal with" "\n"
       "  the given ID and all goals accepted at or before the timestamp.")
-    @final struct CancelGoal_Request {
+    struct CancelGoal_Request {
       @verbatim (language="comment", text=
         "Goal info describing the goals to cancel, see above.")
       action_msgs::msg::GoalInfo goal_info;
@@ -37,7 +37,7 @@ module action_msgs {
     };
     @verbatim (language="comment", text=
       "Return codes.")
-    @final struct CancelGoal_Response {
+    struct CancelGoal_Response {
       @verbatim (language="comment", text=
         "Return code, see above definitions.")
       int8 return_code;

@@ -6,10 +6,10 @@
 
 module diagnostic_msgs {
   module srv {
-    @final struct SelfTest_Request {
+    struct SelfTest_Request {
       uint8 structure_needs_at_least_one_member;
     };
-    @final struct SelfTest_Response {
+    struct SelfTest_Response {
       string id;
 
       octet passed;

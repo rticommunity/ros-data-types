@@ -6,12 +6,12 @@
 
 module lifecycle_msgs {
   module srv {
-    @final struct GetAvailableTransitions_Request {
+    struct GetAvailableTransitions_Request {
       uint8 structure_needs_at_least_one_member;
     };
     @verbatim (language="comment", text=
       "An array of the possible start_state-goal_state transitions")
-    @final struct GetAvailableTransitions_Response {
+    struct GetAvailableTransitions_Response {
       sequence<lifecycle_msgs::msg::TransitionDescription> available_transitions;
     };
   };

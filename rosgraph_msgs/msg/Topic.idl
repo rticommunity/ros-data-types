@@ -9,7 +9,7 @@ module rosgraph_msgs {
   module msg {
     @verbatim (language="comment", text=
       "Describes a single topic endpoint, which may be a Publisher or Subscription")
-    @final struct Topic {
+    struct Topic {
       @verbatim (language="comment", text=
         "Fully qualified name of the topic")
       string name;

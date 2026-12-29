@@ -9,7 +9,7 @@ module sensor_msgs {
     @verbatim (language="comment", text=
       "This message contains an uncompressed image" "\n"
       "(0, 0) is at top-left corner of image")
-    @final struct Image {
+    struct Image {
       @verbatim (language="comment", text=
         "Header timestamp should be acquisition time of image" "\n"
         "Header frame_id should be optical frame of camera" "\n"

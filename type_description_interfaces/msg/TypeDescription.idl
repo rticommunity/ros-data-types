@@ -8,7 +8,7 @@ module type_description_interfaces {
   module msg {
     @verbatim (language="comment", text=
       "Represents a complete type description, including the type itself as well as the types it references.")
-    @final struct TypeDescription {
+    struct TypeDescription {
       @verbatim (language="comment", text=
         "Description of the type.")
       type_description_interfaces::msg::IndividualTypeDescription type_description;

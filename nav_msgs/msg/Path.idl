@@ -9,7 +9,7 @@ module nav_msgs {
   module msg {
     @verbatim (language="comment", text=
       "An array of poses that represents a Path for a robot to follow.")
-    @final struct Path {
+    struct Path {
       @verbatim (language="comment", text=
         "Indicates the frame_id of the path.")
       std_msgs::msg::Header header;

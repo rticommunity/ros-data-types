@@ -8,7 +8,7 @@ module rcl_interfaces {
     @verbatim (language="comment", text=
       "A list of parameter names." "\n"
       "TODO(wjwwood): link to parameter naming rules.")
-    @final struct GetParameterTypes_Request {
+    struct GetParameterTypes_Request {
       sequence<string> names;
     };
     @verbatim (language="comment", text=
@@ -16,7 +16,7 @@ module rcl_interfaces {
       "" "\n"
       "The type enum is defined in ParameterType.msg. ParameterType.PARAMETER_NOT_SET" "\n"
       "indicates that the parameter is not currently set.")
-    @final struct GetParameterTypes_Response {
+    struct GetParameterTypes_Response {
       sequence<uint8> types;
     };
   };

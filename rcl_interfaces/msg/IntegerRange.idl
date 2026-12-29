@@ -7,7 +7,7 @@ module rcl_interfaces {
   module msg {
     @verbatim (language="comment", text=
       "Represents bounds and a step value for an integer typed parameter.")
-    @final struct IntegerRange {
+    struct IntegerRange {
       @verbatim (language="comment", text=
         "Start value for valid values, inclusive.")
       int64 from_value;

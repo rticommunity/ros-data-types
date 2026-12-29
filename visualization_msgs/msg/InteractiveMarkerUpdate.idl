@@ -13,7 +13,7 @@ module visualization_msgs {
       const uint8 KEEP_ALIVE = 0;
       const uint8 UPDATE = 1;
     };
-    @final struct InteractiveMarkerUpdate {
+    struct InteractiveMarkerUpdate {
       @verbatim (language="comment", text=
         "Identifying string. Must be unique in the topic namespace" "\n"
         "that this server works on.")

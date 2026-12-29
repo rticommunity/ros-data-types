@@ -30,7 +30,7 @@ module visualization_msgs {
     };
     @verbatim (language="comment", text=
       "Represents a control that is to be displayed together with an interactive marker")
-    @final struct InteractiveMarkerControl {
+    struct InteractiveMarkerControl {
       @verbatim (language="comment", text=
         "Identifying string for this control." "\n"
         "You need to assign a unique value to this to receive feedback from the GUI" "\n"

@@ -9,7 +9,7 @@ module geometry_msgs {
   module msg {
     @verbatim (language="comment", text=
       "An Inertia with a time stamp and reference frame.")
-    @final struct InertiaStamped {
+    struct InertiaStamped {
       std_msgs::msg::Header header;
 
       geometry_msgs::msg::Inertia inertia;

@@ -8,7 +8,7 @@ module geometry_msgs {
   module msg {
     @verbatim (language="comment", text=
       "Mass")
-    @final struct Inertia {
+    struct Inertia {
       double m;
 
       @verbatim (language="comment", text=

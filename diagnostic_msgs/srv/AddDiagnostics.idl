@@ -10,7 +10,7 @@ module diagnostic_msgs {
       "and should be used by a loader script or program, not as a standalone service." "\n"
       "Information about dynamic addition of analyzers can be found at" "\n"
       "http://wiki.ros.org/diagnostics/Tutorials/Adding%20Analyzers%20at%20Runtime")
-    @final struct AddDiagnostics_Request {
+    struct AddDiagnostics_Request {
       @verbatim (language="comment", text=
         "The load_namespace parameter defines the namespace where parameters for the" "\n"
         "initialization of analyzers in the diagnostic aggregator have been loaded. The" "\n"
@@ -25,7 +25,7 @@ module diagnostic_msgs {
         "loaded into the namespace.")
       string load_namespace;
     };
-    @final struct AddDiagnostics_Response {
+    struct AddDiagnostics_Response {
       @verbatim (language="comment", text=
         "True if diagnostic aggregator was updated with new diagnostics, False" "\n"
         "otherwise. A false return value means that either there is a bond in the" "\n"

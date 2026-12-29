@@ -8,7 +8,7 @@ module geometry_msgs {
   module msg {
     @verbatim (language="comment", text=
       "A specification of a polygon where the first and last points are assumed to be connected")
-    @final struct Polygon {
+    struct Polygon {
       sequence<geometry_msgs::msg::Point32> points;
     };
   };

@@ -9,7 +9,7 @@ module diagnostic_msgs {
   module msg {
     @verbatim (language="comment", text=
       "This message is used to send diagnostic information about the state of the robot.")
-    @final struct DiagnosticArray {
+    struct DiagnosticArray {
       @verbatim (language="comment", text=
         "for timestamp")
       std_msgs::msg::Header header;

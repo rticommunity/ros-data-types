@@ -9,7 +9,7 @@ module geometry_msgs {
   module msg {
     @verbatim (language="comment", text=
       "This represents the transform between two coordinate frames in free space.")
-    @final struct Transform {
+    struct Transform {
       geometry_msgs::msg::Vector3 translation;
 
       geometry_msgs::msg::Quaternion rotation;

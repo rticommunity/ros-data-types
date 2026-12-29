@@ -7,7 +7,7 @@ module geometry_msgs {
   module msg {
     @verbatim (language="comment", text=
       "This contains the position of a point in free space")
-    @final struct Point {
+    struct Point {
       double x;
 
       double y;

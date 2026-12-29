@@ -9,7 +9,7 @@ module rosgraph_msgs {
   module msg {
     @verbatim (language="comment", text=
       "Describes a single Action endpoint, which may be a Server or Client")
-    @final struct Action {
+    struct Action {
       @verbatim (language="comment", text=
         "Fully qualified name of the Action")
       string name;
