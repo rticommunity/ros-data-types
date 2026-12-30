@@ -1,35 +1,41 @@
-/* 
- * Copyright 2012-2018 Open Source Robotics Foundation 
- * 
- * Licensed under the Apache License, Version 2.0 (the "License"); 
- * you may not use this file except in compliance with the License. 
- * You may obtain a copy of the License at 
- * 
- *     http://www.apache.org/licenses/LICENSE-2.0 
- * 
- * Unless required by applicable law or agreed to in writing, software 
- * distributed under the License is distributed on an "AS IS" BASIS, 
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. 
- * See the License for the specific language governing permissions and 
- * limitations under the License. 
- */ 
- 
-#ifndef __sensor_msgs__msg__MagneticField__idl 
-#define __sensor_msgs__msg__MagneticField__idl 
- 
-#include "geometry_msgs/msg/Vector3.idl" 
-#include "std_msgs/msg/Header.idl" 
- 
-module sensor_msgs { module msg { 
- 
-typedef double sensor_msgs__MagneticField__double_array_9[9]; 
- 
-struct MagneticField { 
-    std_msgs::msg::Header header; 
-    geometry_msgs::msg::Vector3 magnetic_field; 
-    sensor_msgs__MagneticField__double_array_9 magnetic_field_covariance; 
-}; 
- 
-}; };  // module msg::sensor_msgs 
- 
-#endif  // __sensor_msgs__msg__MagneticField__idl 
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from sensor_msgs/msg/MagneticField.msg
+// generated code does not contain a copyright notice
+
+#include "geometry_msgs/msg/Vector3.idl"
+#include "std_msgs/msg/Header.idl"
+
+module sensor_msgs {
+  module msg {
+    typedef double double__9[9];
+    @verbatim (language="comment", text=
+      "Measurement of the Magnetic Field vector at a specific location." "\n"
+      "" "\n"
+      "If the covariance of the measurement is known, it should be filled in." "\n"
+      "If all you know is the variance of each measurement, e.g. from the datasheet," "\n"
+      "just put those along the diagonal." "\n"
+      "A covariance matrix of all zeros will be interpreted as \"covariance unknown\"," "\n"
+      "and to use the data a covariance will have to be assumed or gotten from some" "\n"
+      "other source.")
+    struct MagneticField {
+      @verbatim (language="comment", text=
+        "timestamp is the time the" "\n"
+        "field was measured" "\n"
+        "frame_id is the location and orientation" "\n"
+        "of the field measurement")
+      std_msgs::msg::Header header;
+
+      @verbatim (language="comment", text=
+        "x, y, and z components of the" "\n"
+        "field vector in Tesla" "\n"
+        "If your sensor does not output 3 axes," "\n"
+        "put NaNs in the components not reported.")
+      geometry_msgs::msg::Vector3 magnetic_field;
+
+      @verbatim (language="comment", text=
+        "Row major about x, y, z axes" "\n"
+        "0 is interpreted as variance unknown")
+      double__9 magnetic_field_covariance;
+    };
+  };
+};

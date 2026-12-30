@@ -1,33 +1,24 @@
-/* 
- * Copyright 2012-2018 Open Source Robotics Foundation 
- * 
- * Licensed under the Apache License, Version 2.0 (the "License"); 
- * you may not use this file except in compliance with the License. 
- * You may obtain a copy of the License at 
- * 
- *     http://www.apache.org/licenses/LICENSE-2.0 
- * 
- * Unless required by applicable law or agreed to in writing, software 
- * distributed under the License is distributed on an "AS IS" BASIS, 
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. 
- * See the License for the specific language governing permissions and 
- * limitations under the License. 
- */ 
- 
-#ifndef __geometry_msgs__msg__TwistWithCovariance__idl 
-#define __geometry_msgs__msg__TwistWithCovariance__idl 
- 
-#include "Twist.idl" 
- 
-module geometry_msgs { module msg { 
- 
-typedef double geometry_msgs__TwistWithCovariance__double_array_36[36]; 
- 
-struct TwistWithCovariance { 
-    geometry_msgs::msg::Twist twist; 
-    geometry_msgs__TwistWithCovariance__double_array_36 covariance; 
-}; 
- 
-}; };  // module msg::geometry_msgs 
- 
-#endif  // __geometry_msgs__msg__TwistWithCovariance__idl 
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from geometry_msgs/msg/TwistWithCovariance.msg
+// generated code does not contain a copyright notice
+
+#include "geometry_msgs/msg/Twist.idl"
+
+#include "helper/msg/Helper.idl"
+
+module geometry_msgs {
+  module msg {
+    @verbatim (language="comment", text=
+      "This expresses velocity in free space with uncertainty.")
+    struct TwistWithCovariance {
+      geometry_msgs::msg::Twist twist;
+
+      @verbatim (language="comment", text=
+        "Row-major representation of the 6x6 covariance matrix" "\n"
+        "The orientation parameters use a fixed-axis representation." "\n"
+        "In order, the parameters are:" "\n"
+        "(x, y, z, rotation about X axis, rotation about Y axis, rotation about Z axis)")
+      double__36 covariance;
+    };
+  };
+};

@@ -1,168 +1,236 @@
 # ROS Data Types
 
-This repository contains a rich set of ROS data types in
-[OMG IDL](https://www.omg.org/spec/IDL) format. These types enable you to
-create native DDS applications capable of interoperating with ROS 2
-applications using the equivalent
-[common interfaces](https://github.com/ros2/common_interfaces).
+This repository contains ROS data types in [OMG IDL](https://www.omg.org/spec/IDL)
+format. They can be used to build native DDS applications that interoperate
+with ROS 2 applications using equivalent interfaces from:
+- [common_interfaces](https://github.com/ros2/common_interfaces)
+- [rcl_interfaces](https://github.com/ros2/rcl_interfaces.git)
+- [unique_identifier_msgs](https://github.com/ros2/unique_identifier_msgs.git)
 
-ROS data types are organized in different modules, including both
-general-purpose types (e.g., `std_msgs`) and domain-specific types (e.g.,
-`trajectory_msgs`).
+## Branching Strategy
 
-```bash
-ros-data-types/
-├── diagnostic_msgs
-├── gazebo_msgs
-├── geometry_msgs
-├── lifecycle_msgs
-├── nav_msgs
-├── pendulum_msgs
-├── sensor_msgs
-├── shape_msgs
-├── std_msgs
-├── stereo_msgs
-├── test_msgs
-├── tf2_msgs
-├── trajectory_msgs
-└── visualization_msgs
-```
+Choose the branch (`rolling`, `lyrical`, or `jazzy`) or release tag that
+matches the ROS 2 distribution your DDS application needs to interoperate with.
+This includes the data types sources mentioned above.
 
-For more information on the original ROS 2 common interfaces, please refer to
-this [repository](https://github.com/ros2/common_interfaces).
+Following the [ROS 2 branching guidance](https://docs.ros.org/en/rolling/The-ROS2-Project/Contributing/Developer-Guide.html#branches),
+shared changes target `rolling` first and are backported where compatible.
+Distribution-specific changes can target the corresponding branch directly.
 
 ## Building ROS Type Library
 
-The ROS Types repository repository provides a set of CMake files to generate
-a library containing all the `TypeSupport` and `TypePlugin` classes
-that are required to build DDS applications capable of sending ROS messages.
+The CMake project generates a `RosDataTypes` library containing the
+`TypeSupport` and `TypePlugin` classes for the included ROS types.
+It requires a C++ compiler, CMake (3.15+ for the commands below), and an RTI
+Connext DDS installation with `rtiddsgen` and the target libraries for your
+platform. ROS 2 is not needed to build from the checked-in IDL or to run the
+native DDS application.
 
-### Configuring CMake Project
+### Configure and Build
 
-To generate the library, first run `cmake` from a subfolder. This process will
-create all the build constructs (e.g., Makefiles or Visual Studio solutions)
-that are required to build the library.
-
-```bash
-cd ros-data-types
-mkdir build; cd build
-cmake ..
-```
-
-By default, the project will generate a type library for C++11. If you want to
-generate a type library for a different language, use the the parameter `LANG`
-as part of your `cmake` invocation:
+Configure the project from a build directory, then build it:
 
 ```bash
-cmake -DLANG=<C|C++|C++11> ..
+cmake -S . -B build -DCONNEXTDDS_DIR=/path/to/rti_connext_dds-7.7.0
+cmake --build build
 ```
 
-### Building Type Library
-
-Next, run the created build constructs. On Unix, that implies using GNU `make`:
+The default language is C++11. To select C or traditional C++, set `LANG`
+when configuring, for example:
 
 ```bash
-make
+cmake -S . -B build -DLANG=C++
 ```
 
-(On Windows, you will need to build the generated Visual Studio solution
-instead.)
+### Install
 
-### Installing Type Library
-
-If you want to copy the resulting library and header files to a different
-location, run `cmake` and specify the destination directory:
+To install the library and generated headers, configure an installation
+prefix and run the install target:
 
 ```bash
-cmake -DCMAKE_INSTALL_PREFIX=/path/to/installation/directory ..
+cmake --install build --prefix /path/to/installation/directory
 ```
 
-After that, you can run `make install` to install the library in that location:
+## Interoperating with ROS 2
 
-```bash
-make install
-```
+Use RTI Connext DDS 7.7.0 as the baseline for building and
+testing interoperability. Other Connext versions may need different settings.
+A successful build alone does not verify data exchange. The endpoints must
+use the same DDS domain and compatible QoS.
+
+To connect to an existing ROS 2 application, check its topic and exact
+interface name with `ros2 topic list -t`.
+
+### Topic and type names
+
+ROS 2 uses different names on the DDS wire than in application code. For
+example, the ROS 2 topic `/chatter` is `rt/chatter` in DDS, and the
+`std_msgs/msg/String` interface uses the DDS type name
+`std_msgs::msg::dds_::String_`.
+
+**With Connext 7.7.0 or later, use the IDL as provided.** Use the unmangled
+topic name (for example, `chatter`) and apply the
+[participant QoS below](#configure-qos-for-ros-2-interoperability) to enable
+aliasing and use type-name matching.
+
+For more info, see [configuring aliasing](https://community.rti.com/static/documentation/ros/lyrical/configuring_aliasing.html),
+and the [publisher/subscriber walkthrough](https://community.rti.com/static/documentation/ros/lyrical/any_rmw_770plus.html).
+
+**If your Connext version does not support ROS 2 aliasing,** add the `dds_`
+module and trailing `_` to the IDL type name before generating code. Review
+the topic names in your native Connext application and use the expected ROS 2
+DDS prefixes explicitly (for example, `rt/chatter` for the ROS 2 topic
+`/chatter`). See the [RTI guide for older Connext versions](https://community.rti.com/static/documentation/ros/lyrical/any_rmw_730less.html).
+
+### Type extensibility
+
+Aliasing fixes names, but it does not change type extensibility. For example,
+some RMW implementations can advertise `std_msgs/msg/String` as `FINAL`,
+while raw Connext applications generate it as `EXTENSIBLE` from unannotated IDL. 
+If DDS compares those type definitions, the endpoints can fail to match even when their names are the same. 
+
+The recommended setup is leaving the IDL unchanged and disabling the Type Lookup
+Service and type propagation on the native Connext participant.
+This increases interoperability and lets Connext match by type name when type definitions are not exchanged.
+If you need to keep type propagation enabled, match the extensibility of the target
+ROS endpoint in the IDL before generating code. Use the `@final` annotation before the IDL structs and regenerate the library.
 
 ## Using ROS Data Types in Your Application
 
-In this section we explain how to use the ROS data types in defined in this
-repository in the declaration of custom types.
+Linking the installed library is the simplest option. If you already have
+your own code-generation setup or only need a subset of types, generate and
+compile them directly.
 
-### Defining a Custom Type
+### Link the installed library (recommended)
 
-In this example we show how to define a custom type named `MyCustomType` that
-combines native DDS types with types included in the ROS data type library.
+**With CMake**, point `CMAKE_PREFIX_PATH` at the installation prefix and use
+the exported target:
 
-#### Custom Type Definition
+```cmake
+find_package(ros-types CONFIG REQUIRED)
+target_link_libraries(my_app PRIVATE ros-types::RosDataTypes)
+```
 
-The IDL definition of `MyCustomType` is the following:
+**With a Makefile generated by `rtiddsgen -example`**, add the installed
+headers and static archive. Put the archive before the Connext `-lndds...`
+flags:
 
-```cpp
-// MyCustomType.idl
+```make
+ROS_TYPES_PREFIX = /path/to/install
+INCLUDES += -I$(ROS_TYPES_PREFIX)/include
+LIBS += $(ROS_TYPES_PREFIX)/lib/libRosDataTypes.a
+```
+
+**Use a ROS 2 type directly.** For example, include `std_msgs/msg/String.hpp`
+and use `std_msgs::msg::String`. No code generation is needed.
+
+**Use a custom type.** Include a ROS 2 IDL and use its type as a member of
+your own type in `Custom.idl`:
+
+```idl
 #include "trajectory_msgs/msg/JointTrajectory.idl"
 
 struct MyCustomType {
     @key short object_id;
-    trajectory_msgs::msg::JointTrajectory joint_trajectory;
+    trajectory_msgs::msg::JointTrajectory ros_type_joint_trajectory;
 };
 ```
 
-Note that to use `trajectory_msgs::msg::JointTrajectory` in the definition of
-our type, we must first include `trajectory_msgs/msg/JointTrajectory.idl`, which 
-is the IDL file where the original type was defined.
-
-#### Generating TypePlugin and TypeSupport Classes
-
-To run the example, you must generate `TypePlugin` and `TypeSupport`
-classes for the custom type. To do so, you can either use `rtiddsgen` directly
-or -- if you are using CMake -- call the CMake macro 
-`connextdds_generate_ros_dds_types` defined in
-resources/cmake/ConnextDdsRosDdsTypes.cmake`.
-
-##### Generating Code Using rtiddsgen
-
-To generate the support files using `rtiddsgen` run:
+Generate and compile code for `Custom.idl` only. The library already provides
+the generated code for the ROS 2 types it includes.
 
 ```bash
-rtiddsgen -language <C|C++|C++11> \
-    MyCustomType.idl \
-    -I/path/to/directory/ros/types/directory
-    ...
+rtiddsgen -language C++11 -unboundedSupport -I /path/to/ros-data-types Custom.idl
 ```
 
-Note that you will need to provide the path to the directory where you
-installed the library; that is, the path to the parent directory of
-`trajectory_msgs/msg/JointTrajectory.idl`.
+> **Quick start:** Add `-example x64Linux4gcc8.5.0` to the command above
+> (substituting your Connext architecture) to generate a starter publisher,
+> subscriber, and Makefile. Link the installed library as shown above, set
+> the topic name to match the ROS 2 application, and apply the
+> [participant QoS below](#configure-qos-for-ros-2-interoperability).
+> The ROS 2 endpoint must use a compatible message type.
 
-##### Generating Code Using CMake Macro
+### Generate code for the types you need
 
-To use the macro `connextdds_generate_ros_dds_types`, you will need to include
-`ConnextDdsRosDdsTypes.cmake` from your CMake file:
+Instead of linking `RosDataTypes`, generate and compile code for your chosen
+IDL and all its dependencies. Set `-I` to the common IDL root and preserve
+package-relative paths such as `trajectory_msgs/msg/` so includes resolve.
 
-```cmake
-include(ConnextDdsRosDdsTypes)
+**Use a ROS 2 type directly.** Pass its IDL as the input, for example:
 
-# ...
-
-connextdds_generate_ros_dds_types(
-    LANG <C|C++|C++11>
-    OUTPUT_DIRECTORY <output directory>
-    IDL_FILES <list of files>
-    INCLUDE_DIRS </path/to/directory/ros/types/directory>
-)
-
-# ...
+```bash
+rtiddsgen -create typefiles -language C++11 -unboundedSupport \
+    -generateIncludeFiles -I /path/to/ros-data-types \
+    /path/to/ros-data-types/std_msgs/msg/String.idl
 ```
 
-Note that you will need to provide the path to the directory where you
-installed the library; that is, the path to the parent directory of
-`trajectory_msgs/msg/JointTrajectory.idl`.
+**Use a custom type.** Pass `Custom.idl` from the example above instead,
+keeping the same `-I` and `-generateIncludeFiles` options.
 
-#### Build Example Application
+`-generateIncludeFiles` generates code for included IDLs, but its output can
+land outside the main output directory. Compile the generated type and plugin
+sources for the input and its dependencies, and link against Connext.
 
-Once you have generated the `TypePlugin` and `TypeSupport` classes, you will
-need to compile and link them into into your application. If you are using
-CMake, simply add the generated header and source files to your library or
-executable using `add_library()` or `add_executable()`. In addition, you will
-need to link the application against the rosddstype library, which contains the
-type plugin and support classes for the original ROS data types.
+### Configure QoS for ROS 2 Interoperability
+
+With Connext 7.7.0 or later, use this `<domain_participant_qos>` in the profile
+your native application uses to create its DomainParticipant (for example, in
+`USER_QOS_PROFILES.xml`). Merge the settings into the existing participant QoS
+if the profile already defines one.
+
+```xml
+<domain_participant_qos>
+    <property>
+        <value>
+            <element>
+                <name>dds.ros.enable_interoperability</name>
+                <value>true</value>
+            </element>
+        </value>
+    </property>
+    <discovery_config>
+        <enabled_builtin_channels>MASK_NONE</enabled_builtin_channels>
+    </discovery_config>
+</domain_participant_qos>
+```
+
+With aliasing enabled, Connext advertises the ROS 2 DDS names as primary by
+default. `MASK_NONE` disables the Type Lookup Service for the entire
+participant. Name matching does not verify payload compatibility.
+
+## Regenerating ROS Interfaces
+
+Use a ROS 2 installation matching the target branch, with `rosidl translate`
+and `xmllint` available. For a full rolling regeneration, use matching upstream
+revisions of `common_interfaces`, `rcl_interfaces`, and
+`unique_identifier_msgs`. The script reads interface sources from all packages
+under the directory you supply.
+
+```bash
+source /opt/ros/rolling/setup.bash
+bash scripts/generate_idl_from_common_interfaces.sh interfaces
+```
+
+The script converts `.msg`, `.srv`, and `.action` files, overwrites matching
+IDL files, and copies the common CMake template into each output package.
+The script *does not* remove old output files. Remove obsolete generated files
+separately.
+
+You can also convert a custom ROS 2 interface directly:
+
+```bash
+rosidl translate --to idl -o idl/my_interfaces \
+    my_interfaces /path/to/my_interfaces:msg/MyMessage.msg
+```
+
+### Duplicate covariance typedefs
+
+Some `geometry_msgs` interfaces generate the same typedef, `double__36`.
+Including the resulting C++ headers together can cause a redefinition error.
+The regeneration script makes the affected IDLs use the shared typedef in
+[`helper/msg/Helper.idl`](helper/msg/Helper.idl) instead.
+
+## Questions and Feedback
+
+To report a bug in this repository, please
+[open a GitHub issue](https://github.com/rticommunity/ros-data-types/issues).

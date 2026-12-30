@@ -1,32 +1,30 @@
-/* 
- * Copyright 2012-2018 Open Source Robotics Foundation 
- * 
- * Licensed under the Apache License, Version 2.0 (the "License"); 
- * you may not use this file except in compliance with the License. 
- * You may obtain a copy of the License at 
- * 
- *     http://www.apache.org/licenses/LICENSE-2.0 
- * 
- * Unless required by applicable law or agreed to in writing, software 
- * distributed under the License is distributed on an "AS IS" BASIS, 
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. 
- * See the License for the specific language governing permissions and 
- * limitations under the License. 
- */ 
- 
-#ifndef __sensor_msgs__msg__FluidPressure__idl 
-#define __sensor_msgs__msg__FluidPressure__idl 
- 
-#include "std_msgs/msg/Header.idl" 
- 
-module sensor_msgs { module msg { 
- 
-struct FluidPressure { 
-    std_msgs::msg::Header header; 
-    double fluid_pressure; 
-    double variance; 
-}; 
- 
-}; };  // module msg::sensor_msgs 
- 
-#endif  // __sensor_msgs__msg__FluidPressure__idl 
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from sensor_msgs/msg/FluidPressure.msg
+// generated code does not contain a copyright notice
+
+#include "std_msgs/msg/Header.idl"
+
+module sensor_msgs {
+  module msg {
+    @verbatim (language="comment", text=
+      "Single pressure reading.  This message is appropriate for measuring the" "\n"
+      "pressure inside of a fluid (air, water, etc).  This also includes" "\n"
+      "atmospheric or barometric pressure." "\n"
+      "" "\n"
+      "This message is not appropriate for force/pressure contact sensors.")
+    struct FluidPressure {
+      @verbatim (language="comment", text=
+        "timestamp of the measurement" "\n"
+        "frame_id is the location of the pressure sensor")
+      std_msgs::msg::Header header;
+
+      @verbatim (language="comment", text=
+        "Absolute pressure reading in Pascals.")
+      double fluid_pressure;
+
+      @verbatim (language="comment", text=
+        "0 is interpreted as variance unknown")
+      double variance;
+    };
+  };
+};

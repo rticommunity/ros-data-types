@@ -1,33 +1,27 @@
-/* 
- * Copyright 2012-2018 Open Source Robotics Foundation 
- * 
- * Licensed under the Apache License, Version 2.0 (the "License"); 
- * you may not use this file except in compliance with the License. 
- * You may obtain a copy of the License at 
- * 
- *     http://www.apache.org/licenses/LICENSE-2.0 
- * 
- * Unless required by applicable law or agreed to in writing, software 
- * distributed under the License is distributed on an "AS IS" BASIS, 
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. 
- * See the License for the specific language governing permissions and 
- * limitations under the License. 
- */ 
- 
-#ifndef __sensor_msgs__msg__TimeReference__idl 
-#define __sensor_msgs__msg__TimeReference__idl 
- 
-#include "std_msgs/msg/Time.idl" 
-#include "std_msgs/msg/Header.idl" 
- 
-module sensor_msgs { module msg { 
- 
-struct TimeReference { 
-    std_msgs::msg::Header header; 
-    std_msgs::msg::Time time_ref; 
-    string source; 
-}; 
- 
-}; };  // module msg::sensor_msgs 
- 
-#endif  // __sensor_msgs__msg__TimeReference__idl 
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from sensor_msgs/msg/TimeReference.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+#include "std_msgs/msg/Header.idl"
+
+module sensor_msgs {
+  module msg {
+    @verbatim (language="comment", text=
+      "Measurement from an external time source not actively synchronized with the system clock.")
+    struct TimeReference {
+      @verbatim (language="comment", text=
+        "stamp is system time for which measurement was valid" "\n"
+        "frame_id is not used")
+      std_msgs::msg::Header header;
+
+      @verbatim (language="comment", text=
+        "corresponding time from this external source")
+      builtin_interfaces::msg::Time time_ref;
+
+      @verbatim (language="comment", text=
+        "(optional) name of time source")
+      string source;
+    };
+  };
+};

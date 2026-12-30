@@ -1,0 +1,7 @@
+
+
+module geometry_msgs {
+  module msg {
+    typedef double double__36[36];
+  };
+};
