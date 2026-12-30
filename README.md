@@ -232,7 +232,5 @@ The regeneration script makes the affected IDLs use the shared typedef in
 
 ## Questions and Feedback
 
-Need help using these types with ROS 2, or have feedback? We'd be happy to
-hear from you at [rti-ros-team@rti.com](mailto:rti-ros-team@rti.com).
 To report a bug in this repository, please
 [open a GitHub issue](https://github.com/rticommunity/ros-data-types/issues).
